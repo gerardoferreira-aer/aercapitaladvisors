@@ -140,3 +140,14 @@ contacto@aercapitaladvisors.com y al calendario nuevo. Para que funcione:
    y vuelva a generar el sitio. Aparecerá en las notas legales de la página.
 3. La gráfica usa datos públicos de S&P Dow Jones Indices y Banco de México (2016-2024).
    Si desea actualizarla con 2025, cambie las listas SPX_TR, CETES y FIX en inv_page.py.
+
+10. TRES RAMAS: INVERSIONES · CORPORATIVO · ACTIVOS DIGITALES
+Páginas nuevas:
+  servicio-creacion-de-portafolios.html
+  servicio-educacion-financiera.html
+  servicio-tesoreria-activos-digitales.html
+  servicio-pagos-transfronterizos.html
+Todas las demás páginas cambiaron (menú, pie de página), así que suba todos los .html y sitemap.xml.
+Activos digitales: el sitio presenta el servicio como consultoría (no compra, vende, custodia ni
+transfiere activos). Antes de promoverlo, revise con su abogado el alcance frente a la Ley Fintech,
+las disposiciones de Banxico y la LFPIORPI (actividades vulnerables con activos virtuales).
