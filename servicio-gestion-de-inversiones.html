@@ -1817,6 +1817,9 @@
   .iv-stat.neg .n { color: #b5483b; }
   .iv-stat.wide { grid-column: 1 / -1; }
   .iv-why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+  .try-sim { margin-top: 22px; display: inline-flex; align-items: center; gap: 10px; font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); text-decoration: none; padding: 14px 20px; border: 1px solid rgba(26,58,92,0.3); transition: all .2s; }
+  .try-sim:hover { background: #0d1f33; color: #fff; border-color: #0d1f33; }
+  .try-sim .ico { width: 16px; height: 16px; }
   .iv-src { margin-top: 26px; font-size: 0.8rem; line-height: 1.65; color: var(--ink-soft); max-width: 1100px; }
   @media (max-width: 1000px) { .iv-chart { grid-template-columns: 1fr; } .iv-why { grid-template-columns: 1fr; } }
 
@@ -1937,6 +1940,148 @@
   .pr-tile.wide .go { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; font-family: 'Montserrat', sans-serif; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #9fb6cf; white-space: nowrap; }
   .pr-tile.wide .go .ico { width: 16px; height: 16px; }
   @media (max-width: 640px) { .pr-tile.wide { flex-wrap: wrap; } .pr-tile.wide .go { margin-left: 80px; } }
+
+  /* ── investment pillar band ── */
+  .inv-core { background: #0d1f33; color: #f5f4f1; padding: 120px 6%; position: relative; overflow: hidden; }
+  .inv-core::before { content: ''; position: absolute; right: -180px; top: -180px; width: 560px; height: 560px; border-radius: 50%; border: 1px solid rgba(159,182,207,0.12); box-shadow: 0 0 0 60px rgba(159,182,207,0.03), 0 0 0 120px rgba(159,182,207,0.025); pointer-events: none; }
+  .core-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 72px; align-items: center; position: relative; }
+  .core-txt h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; color: #fff; }
+  .core-txt h2 em { display: block; font-style: italic; font-weight: 300; color: #9fb6cf; }
+  .core-txt > p { margin-top: 24px; font-size: 1.04rem; line-height: 1.8; color: #c9d6e4; max-width: 580px; }
+  .core-pts { list-style: none; margin: 30px 0 38px; display: grid; gap: 14px; padding: 0; }
+  .core-pts li { display: flex; gap: 14px; align-items: flex-start; font-size: 0.98rem; line-height: 1.55; color: #f5f4f1; }
+  .core-pts .ico { width: 22px; height: 22px; color: #9fb6cf; flex-shrink: 0; margin-top: 1px; }
+  .inv-core .btn-fill { background: #f5f4f1; color: #0d1f33; border-color: #f5f4f1; }
+  .inv-core .btn-fill:hover { background: #fff; }
+  .inv-core .btn-outline { color: #f5f4f1; border-color: rgba(245,244,241,0.45); }
+  .inv-core .btn-outline:hover { background: rgba(245,244,241,0.08); border-color: #f5f4f1; }
+  .core-side { display: flex; flex-direction: column; gap: 14px; }
+  .core-chart-card { display: block; text-decoration: none; border: 1px solid rgba(201,214,228,0.22); background: rgba(255,255,255,0.03); padding: 24px 24px 18px; transition: border-color .25s, background .25s; }
+  .core-chart-card:hover { border-color: rgba(201,214,228,0.5); background: rgba(255,255,255,0.05); }
+  .cc-h { display: block; font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #9fb6cf; margin-bottom: 12px; }
+  .cc-n { display: block; font-size: 0.74rem; color: #8ea3bb; margin-top: 8px; }
+  .core-chart { width: 100%; height: auto; display: block; }
+  .core-us { display: grid; gap: 10px; }
+  .core-u { display: grid; grid-template-columns: 44px 1fr 18px; gap: 16px; align-items: center; padding: 14px 18px; border: 1px solid rgba(201,214,228,0.18); text-decoration: none; color: #f5f4f1; transition: background .2s, border-color .2s; }
+  .core-u:hover { background: rgba(255,255,255,0.05); border-color: rgba(201,214,228,0.45); }
+  .core-u .ib { width: 44px; height: 44px; }
+  .core-u .ib .ico { width: 22px; height: 22px; }
+  .core-u b { display: block; font-family: 'Montserrat', sans-serif; font-size: 0.95rem; font-weight: 600; }
+  .core-u small { display: block; font-size: 0.82rem; color: #9fb6cf; margin-top: 2px; }
+  .core-u > .ico { width: 18px; height: 18px; color: #9fb6cf; transition: transform .2s; }
+  .core-u:hover > .ico { transform: translateX(4px); }
+  @media (max-width: 1000px) { .core-grid { grid-template-columns: 1fr; gap: 48px; } .inv-core { padding: 90px 6%; } }
+  .core-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .inv-core .btn-fill { opacity: 1 !important; animation: none !important; }
+  /* light variant (services page, right after the dark hero) */
+  .inv-core.light { background: var(--bg); color: var(--ink); }
+  .inv-core.light::before { border-color: rgba(26,58,92,0.10); box-shadow: 0 0 0 60px rgba(26,58,92,0.025), 0 0 0 120px rgba(26,58,92,0.02); }
+  .inv-core.light .core-txt h2 { color: var(--ink); }
+  .inv-core.light .core-txt h2 em { color: var(--accent2); }
+  .inv-core.light .core-txt > p { color: var(--ink-mid); }
+  .inv-core.light .core-pts li { color: var(--ink); }
+  .inv-core.light .core-pts .ico { color: #2d5f8a; }
+  .inv-core.light .btn-fill { background: #0d1f33; color: #fff; border-color: #0d1f33; }
+  .inv-core.light .btn-fill:hover { background: #1a3a5c; }
+  .inv-core.light .btn-outline { color: #0d1f33; border-color: rgba(13,31,51,0.35); }
+  .inv-core.light .btn-outline:hover { background: rgba(13,31,51,0.05); border-color: #0d1f33; }
+  .inv-core.light .core-chart-card { background: #0d1f33; border-color: #0d1f33; }
+  .inv-core.light .core-u { background: var(--white); border-color: var(--line); color: var(--ink); }
+  .inv-core.light .core-u:hover { border-color: rgba(26,58,92,0.35); box-shadow: 0 10px 24px rgba(13,31,51,0.08); }
+  .inv-core.light .core-u .ib { background: rgba(26,58,92,0.08); color: var(--accent); }
+  .inv-core.light .core-u small { color: var(--ink-soft); }
+  .inv-core.light .core-u > .ico { color: var(--accent); }
+  .hub-pillars { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 26px; font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #9fb6cf; }
+
+  /* ── savings simulator ── */
+  .calc-sec { background: linear-gradient(180deg, var(--bg) 0%, #e9eef4 100%); }
+  .calc { display: grid; grid-template-columns: 400px 1fr; border: 1px solid var(--line); box-shadow: 0 30px 60px rgba(13,31,51,0.12); background: var(--white); }
+  .calc-in { padding: 34px 32px; display: flex; flex-direction: column; gap: 26px; border-right: 1px solid var(--line); }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; }
+  .presets button { border: 1px solid var(--line); background: var(--bg); padding: 8px 12px; font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 600; color: var(--ink-mid); cursor: pointer; border-radius: 999px; transition: all .2s; }
+  .presets button:hover { border-color: #2d5f8a; color: #0d1f33; }
+  .presets button.on { background: #0d1f33; color: #fff; border-color: #0d1f33; }
+  .c-lbl { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+  .c-lbl span { white-space: nowrap; font-family: 'Montserrat', sans-serif; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+  .c-val { font-family: 'Montserrat', sans-serif; font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; color: #0d1f33; border: 0; background: transparent; text-align: right; width: 60%; padding: 0; outline: none; border-bottom: 1px dashed transparent; }
+  .c-val:focus { border-bottom-color: #9fb6cf; }
+  .c-range { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 99px; background: linear-gradient(90deg, #2d5f8a var(--p, 50%), #e3e8ee var(--p, 50%)); outline: none; cursor: pointer; }
+  .c-range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 7px solid #0d1f33; box-shadow: 0 4px 12px rgba(13,31,51,0.3); transition: transform .15s; }
+  .c-range::-webkit-slider-thumb:hover, .c-range:active::-webkit-slider-thumb { transform: scale(1.15); }
+  .c-range::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 6px solid #0d1f33; box-shadow: 0 4px 12px rgba(13,31,51,0.3); }
+  .c-ticks { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.72rem; color: var(--ink-soft); }
+  .c-seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); }
+  .c-seg.two { grid-template-columns: 1fr 1fr; }
+  .c-seg button { border: 0; border-right: 1px solid var(--line); background: var(--white); padding: 11px 4px; font-family: 'Montserrat', sans-serif; font-size: 0.74rem; font-weight: 600; color: var(--ink-mid); cursor: pointer; transition: background .2s, color .2s; }
+  .c-seg button:last-child { border-right: 0; }
+  .c-seg button:hover { background: var(--bg); }
+  .c-seg button[aria-pressed="true"] { background: #0d1f33; color: #fff; }
+  .c-switch { display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 0.9rem; color: var(--ink); cursor: pointer; }
+  .c-switch input { display: none; }
+  .c-switch i { width: 46px; height: 26px; border-radius: 99px; background: #d6dde5; position: relative; transition: background .2s; flex-shrink: 0; }
+  .c-switch i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(13,31,51,0.25); transition: transform .2s; }
+  .c-switch input:checked + i { background: #2d5f8a; }
+  .c-switch input:checked + i::after { transform: translateX(20px); }
+  .c-sup summary { cursor: pointer; font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); list-style: none; display: flex; align-items: center; gap: 8px; }
+  .c-sup summary::-webkit-details-marker { display: none; }
+  .c-sup summary::before { content: '+'; font-size: 1rem; width: 14px; }
+  .c-sup[open] summary::before { content: '–'; }
+  .c-sup .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin-top: 14px; }
+  .c-sup label { display: flex; flex-direction: column; gap: 4px; font-size: 0.76rem; color: var(--ink-soft); }
+  .c-sup input { border: 1px solid var(--line); padding: 8px 10px; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 600; color: var(--ink); width: 100%; background: var(--bg); }
+  .c-sup p { font-size: 0.76rem; line-height: 1.55; color: var(--ink-soft); margin-top: 10px; }
+
+  .calc-out { background: #0d1f33; color: #f5f4f1; padding: 34px 36px 30px; display: flex; flex-direction: column; gap: 22px; min-width: 0; position: relative; overflow: hidden; }
+  .calc-out::before { content: ''; position: absolute; right: -140px; top: -140px; width: 380px; height: 380px; border-radius: 50%; border: 1px solid rgba(159,182,207,0.12); box-shadow: 0 0 0 50px rgba(159,182,207,0.03); pointer-events: none; }
+  .kpis { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 14px; position: relative; }
+  .kpi { border: 1px solid rgba(201,214,228,0.18); padding: 16px 18px; background: rgba(255,255,255,0.03); }
+  .kpi.main { background: #f5f4f1; color: #0d1f33; border-color: #f5f4f1; }
+  .kpi small { display: block; font-family: 'Montserrat', sans-serif; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #9fb6cf; margin-bottom: 6px; }
+  .kpi.main small { color: #2d5f8a; }
+  .kpi b { display: block; font-family: 'Montserrat', sans-serif; font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .kpi.main b { font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
+  .kpi em { display: block; font-style: normal; font-size: 0.76rem; color: #9fb6cf; margin-top: 4px; }
+  .kpi.main em { color: #5b6b7d; }
+  .kpi.gain b { color: #8fd3a6; }
+  .c-chart-wrap { position: relative; }
+  .c-leg { display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 600; color: #c9d6e4; margin-bottom: 8px; }
+  .c-leg span { display: inline-flex; align-items: center; gap: 8px; }
+  .c-leg i { width: 18px; height: 4px; border-radius: 2px; display: inline-block; }
+  .c-leg i.band { height: 10px; background: rgba(159,182,207,0.28); }
+  #c-svg { width: 100%; height: auto; display: block; overflow: visible; }
+  #c-svg .gl { stroke: rgba(201,214,228,0.10); }
+  #c-svg .ax { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 500; fill: #8ea3bb; }
+  #c-svg path, #c-svg circle { transition: d .45s ease, cx .45s ease, cy .45s ease; }
+  #c-svg .band { fill: rgba(159,182,207,0.20); }
+  #c-svg .pf { fill: none; stroke: #f5f4f1; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  #c-svg .sf { fill: none; stroke: #6d93b9; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  #c-svg .ct { fill: none; stroke: #8ea3bb; stroke-width: 1.6; stroke-dasharray: 4 5; }
+  #c-svg .area { fill: url(#cpg); }
+  #c-svg .guide { stroke: rgba(245,244,241,0.35); stroke-dasharray: 3 4; opacity: 0; }
+  #c-svg .hd { opacity: 0; stroke: #0d1f33; stroke-width: 2; }
+  #c-svg.hover .guide, #c-svg.hover .hd { opacity: 1; }
+  .c-tip { position: absolute; pointer-events: none; background: #f5f4f1; color: #0d1f33; padding: 10px 12px; font-family: 'Montserrat', sans-serif; font-size: 0.72rem; line-height: 1.6; min-width: 190px; opacity: 0; transform: translate(-50%, -112%); transition: opacity .12s; box-shadow: 0 10px 24px rgba(0,0,0,.3); z-index: 2; }
+  .c-tip b { display: block; font-size: 0.8rem; margin-bottom: 2px; }
+  .c-tip i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+  .c-chart-wrap.hover .c-tip { opacity: 1; }
+  .c-comp { display: grid; gap: 10px; }
+  .c-comp .row { display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center; font-size: 0.8rem; color: #c9d6e4; }
+  .c-comp .bar { height: 14px; display: flex; background: rgba(255,255,255,0.06); overflow: hidden; }
+  .c-comp .bar span { display: block; height: 100%; transition: width .5s ease; }
+  .c-comp .bar .a { background: #8ea3bb; } .c-comp .bar .g { background: #f5f4f1; } .c-comp .bar .g2 { background: #6d93b9; }
+  .c-comp .k { display: flex; gap: 18px; font-size: 0.72rem; color: #9fb6cf; padding-left: 144px; }
+  .c-comp .k span { display: inline-flex; align-items: center; gap: 6px; } .c-comp .k i { width: 10px; height: 10px; display: inline-block; }
+  .c-insight { font-family: 'Montserrat', sans-serif; font-size: 1.02rem; font-weight: 500; line-height: 1.55; color: #f5f4f1; border-left: 3px solid #9fb6cf; padding-left: 16px; }
+  .c-insight b { color: #fff; font-weight: 700; }
+  .c-foot { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .c-foot .btn-fill { background: #f5f4f1; color: #0d1f33; border-color: #f5f4f1; }
+  .c-foot .btn-fill:hover { background: #fff; }
+  .c-foot p { font-size: 0.74rem; color: #8ea3bb; max-width: 380px; line-height: 1.5; }
+  .c-disc { margin-top: 22px; font-size: 0.78rem; line-height: 1.65; color: var(--ink-soft); max-width: 1100px; }
+  .bump { animation: bump .45s ease; }
+  @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.035); } 100% { transform: scale(1); } }
+  @media (max-width: 1100px) { .calc { grid-template-columns: 1fr; } .calc-in { border-right: 0; border-bottom: 1px solid var(--line); } }
+  @media (max-width: 640px) { #c-svg .ax { font-size: 20px; } .kpis { grid-template-columns: 1fr; } .calc-in, .calc-out { padding: 26px 20px; } .c-comp .row { grid-template-columns: 1fr; gap: 6px; } .c-comp .k { padding-left: 0; } .c-seg button { font-size: 0.66rem; } }
 </style>
 </head>
 <body>
@@ -1997,7 +2142,7 @@
       <h2 data-es="El costo de dejar<br><em>el dinero quieto.</em>" data-en="The cost of leaving<br><em>money idle.</em>">El costo de dejar<br><em>el dinero quieto.</em></h2>
     </div>
     <p data-es="Así habrían crecido $100,000 pesos invertidos a fines de 2016 en un pagaré bancario o en el S&amp;P 500, el índice de las 500 empresas más grandes de Estados Unidos." data-en="How $100,000 pesos invested at the end of 2016 would have grown in a bank note or in the S&amp;P 500, the index of the 500 largest U.S. companies.">Así habrían crecido $100,000 pesos invertidos a fines de 2016 en un pagaré bancario o en el S&amp;P 500, el índice de las 500 empresas más grandes de Estados Unidos.</p>
-  </div><div class="iv-chart" id="iv-chart"><div class="iv-card"><div class="iv-top"><div class="iv-leg"><span><i style="background:#0d1f33"></i>S&amp;P 500 <span data-es="(en pesos)" data-en="(in pesos)">(en pesos)</span></span><span><i style="background:#9fb6cf"></i><span data-es="Pagaré bancario a 28 días" data-en="28-day bank note">Pagaré bancario a 28 días</span></span></div><div class="seg" role="group"><button type="button" aria-pressed="true" data-v="g" data-es="Crecimiento" data-en="Growth">Crecimiento</button><button type="button" aria-pressed="false" data-v="b" data-es="Año por año" data-en="Year by year">Año por año</button></div></div><div class="iv-plot" id="iv-plot"><svg class="iv-svg" id="iv-growth" viewBox="0 0 760 380" role="img" aria-label="Crecimiento de 100,000 pesos de 2016 a 2024: S&amp;P 500 $296,675, pagaré $185,879"><defs><linearGradient id="ivg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5f8a" stop-opacity=".22"/><stop offset="1" stop-color="#2d5f8a" stop-opacity="0"/></linearGradient></defs><line x1="70" x2="640" y1="278.2" y2="278.2" class="gl"/><text x="58" y="282.2" class="ax" text-anchor="end">$100k</text><line x1="70" x2="640" y1="220.4" y2="220.4" class="gl"/><text x="58" y="224.4" class="ax" text-anchor="end">$150k</text><line x1="70" x2="640" y1="162.7" y2="162.7" class="gl"/><text x="58" y="166.7" class="ax" text-anchor="end">$200k</text><line x1="70" x2="640" y1="104.9" y2="104.9" class="gl"/><text x="58" y="108.9" class="ax" text-anchor="end">$250k</text><line x1="70" x2="640" y1="47.1" y2="47.1" class="gl"/><text x="58" y="51.1" class="ax" text-anchor="end">$300k</text><text x="70.0" y="366" class="ax" text-anchor="middle">2016</text><text x="141.2" y="366" class="ax" text-anchor="middle">2017</text><text x="212.5" y="366" class="ax" text-anchor="middle">2018</text><text x="283.8" y="366" class="ax" text-anchor="middle">2019</text><text x="355.0" y="366" class="ax" text-anchor="middle">2020</text><text x="426.2" y="366" class="ax" text-anchor="middle">2021</text><text x="497.5" y="366" class="ax" text-anchor="middle">2022</text><text x="568.8" y="366" class="ax" text-anchor="middle">2023</text><text x="640.0" y="366" class="ax" text-anchor="middle">2024</text><path d="M70.0,336.0 L70.0,278.2 L141.2,258.7 L212.5,265.3 L283.8,232.0 L355.0,191.0 L426.2,124.5 L497.5,185.8 L568.8,164.8 L640.0,51.0 L640.0,336.0 Z" fill="url(#ivg)"/><polyline points="70.0,278.2 141.2,270.1 212.5,260.2 283.8,249.2 355.0,241.2 426.2,234.2 497.5,221.4 568.8,201.0 640.0,179.0" class="ln-b"/><polyline points="70.0,278.2 141.2,258.7 212.5,265.3 283.8,232.0 355.0,191.0 426.2,124.5 497.5,185.8 568.8,164.8 640.0,51.0" class="ln-s"/><circle cx="640.0" cy="51.0" r="5" class="d-s"/><circle cx="640.0" cy="179.0" r="5" class="d-b"/><text x="652.0" y="49.0" class="lab-s">$296,675</text><text x="652.0" y="66.0" class="lab-n">S&amp;P 500</text><text x="652.0" y="181.0" class="lab-b">$185,879</text><text x="652.0" y="198.0" class="lab-n" data-es="Pagaré" data-en="Bank note">Pagaré</text><line class="guide" x1="0" x2="0" y1="24" y2="336"/><circle class="hd hd-s" r="6"/><circle class="hd hd-b" r="6"/><rect class="hit" x="70" y="24" width="570" height="312" fill="transparent"/></svg><svg class="iv-svg" id="iv-bars" viewBox="0 0 760 380" role="img" aria-label="Rendimiento anual en pesos, 2017 a 2024"><line x1="56" x2="736" y1="299.3" y2="299.3" class="gl"/><text x="46" y="303.3" class="ax" text-anchor="end">-20%</text><line x1="56" x2="736" y1="262.6" y2="262.6" class="gl"/><text x="46" y="266.6" class="ax" text-anchor="end">-10%</text><line x1="56" x2="736" y1="225.9" y2="225.9" class="zl"/><text x="46" y="229.9" class="ax" text-anchor="end">0%</text><line x1="56" x2="736" y1="189.2" y2="189.2" class="gl"/><text x="46" y="193.2" class="ax" text-anchor="end">10%</text><line x1="56" x2="736" y1="152.5" y2="152.5" class="gl"/><text x="46" y="156.5" class="ax" text-anchor="end">20%</text><line x1="56" x2="736" y1="115.8" y2="115.8" class="gl"/><text x="46" y="119.8" class="ax" text-anchor="end">30%</text><line x1="56" x2="736" y1="79.1" y2="79.1" class="gl"/><text x="46" y="83.1" class="ax" text-anchor="end">40%</text><line x1="56" x2="736" y1="42.4" y2="42.4" class="gl"/><text x="46" y="46.4" class="ax" text-anchor="end">50%</text><rect x="71.0" y="163.8" width="25.5" height="62.0" class="b-s"/><rect x="100.5" y="200.2" width="25.5" height="25.7" class="b-b"/><text x="83.8" y="156.8" class="bv " text-anchor="middle">+17%</text><text x="98.5" y="366" class="ax" text-anchor="middle">2017</text><rect x="156.0" y="225.9" width="25.5" height="18.0" class="b-neg"/><rect x="185.5" y="196.5" width="25.5" height="29.4" class="b-b"/><text x="168.8" y="258.9" class="bv neg" text-anchor="middle">-5%</text><text x="183.5" y="366" class="ax" text-anchor="middle">2018</text><rect x="241.0" y="130.8" width="25.5" height="95.1" class="b-s"/><rect x="270.5" y="195.8" width="25.5" height="30.1" class="b-b"/><text x="253.8" y="123.8" class="bv " text-anchor="middle">+26%</text><text x="268.5" y="366" class="ax" text-anchor="middle">2019</text><rect x="326.0" y="133.0" width="25.5" height="92.9" class="b-s"/><rect x="355.5" y="205.7" width="25.5" height="20.2" class="b-b"/><text x="338.8" y="126.0" class="bv " text-anchor="middle">+25%</text><text x="353.5" y="366" class="ax" text-anchor="middle">2020</text><rect x="411.0" y="105.5" width="25.5" height="120.4" class="b-s"/><rect x="440.5" y="209.0" width="25.5" height="16.9" class="b-b"/><text x="423.8" y="98.5" class="bv " text-anchor="middle">+33%</text><text x="438.5" y="366" class="ax" text-anchor="middle">2021</text><rect x="496.0" y="225.9" width="25.5" height="83.7" class="b-neg"/><rect x="525.5" y="196.5" width="25.5" height="29.4" class="b-b"/><text x="508.8" y="324.6" class="bv neg" text-anchor="middle">-23%</text><text x="523.5" y="366" class="ax" text-anchor="middle">2022</text><rect x="581.0" y="188.8" width="25.5" height="37.1" class="b-s"/><rect x="610.5" y="182.2" width="25.5" height="43.7" class="b-b"/><text x="593.8" y="181.8" class="bv " text-anchor="middle">+10%</text><text x="608.5" y="366" class="ax" text-anchor="middle">2023</text><rect x="666.0" y="43.5" width="25.5" height="182.4" class="b-s"/><rect x="695.5" y="184.0" width="25.5" height="41.8" class="b-b"/><text x="678.8" y="36.5" class="bv " text-anchor="middle">+50%</text><text x="693.5" y="366" class="ax" text-anchor="middle">2024</text></svg><div class="iv-tip" id="iv-tip"></div></div></div><div class="iv-stats"><div class="iv-stat dark wide"><div class="n">$296,675</div><p data-es="Valor en 2024 de $100,000 invertidos a fines de 2016 en el S&amp;P 500, medido en pesos." data-en="2024 value of $100,000 invested at the end of 2016 in the S&amp;P 500, in pesos.">Valor en 2024 de $100,000 invertidos a fines de 2016 en el S&amp;P 500, medido en pesos.</p></div><div class="iv-stat"><div class="n">$185,879</div><p data-es="El mismo dinero en pagarés renovados cada 28 días." data-en="The same money in bank notes rolled over every 28 days.">El mismo dinero en pagarés renovados cada 28 días.</p></div><div class="iv-stat"><div class="n">14.6% <small>vs 8.1%</small></div><p data-es="Rendimiento anual compuesto." data-en="Compound annual return.">Rendimiento anual compuesto.</p></div><div class="iv-stat neg"><div class="n">-22.8%</div><p data-es="Peor año del S&amp;P 500 en pesos (2022). Por eso importa el horizonte." data-en="Worst S&amp;P 500 year in pesos (2022). That is why the horizon matters.">Peor año del S&amp;P 500 en pesos (2022). Por eso importa el horizonte.</p></div><div class="iv-stat"><div class="n">1.6x</div><p data-es="Más patrimonio al final del periodo." data-en="More wealth at the end of the period.">Más patrimonio al final del periodo.</p></div></div></div><div class="iv-why"><div class="icard"><span class="ib"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 0-14.9-3.5"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3.5"/><path d="M20 20v-4h-4"/></svg></span><h3 data-es="Interés compuesto" data-en="Compounding">Interés compuesto</h3><p data-es="Las ganancias generan nuevas ganancias. Unos puntos más al año hacen una gran diferencia con el tiempo." data-en="Gains earn new gains. A few extra points a year make a big difference over time.">Las ganancias generan nuevas ganancias. Unos puntos más al año hacen una gran diferencia con el tiempo.</p></div><div class="icard"><span class="ib"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21V11l5 3V11l5 3V8l8 4v9z"/><path d="M3 21h18"/><path d="M7 17h2M12 17h2M17 17h2"/></svg></span><h3 data-es="Ser dueño, no solo prestar" data-en="Owning, not just lending">Ser dueño, no solo prestar</h3><p data-es="En un pagaré usted le presta al banco. Con acciones es dueño de empresas que crecen y reparten utilidades." data-en="With a bank note you lend to the bank. With equities you own companies that grow and pay out profits.">En un pagaré usted le presta al banco. Con acciones es dueño de empresas que crecen y reparten utilidades.</p></div><div class="icard"><span class="ib"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3 data-es="Tiempo y disciplina" data-en="Time and discipline">Tiempo y disciplina</h3><p data-es="Los mercados suben y bajan. Un plan acorde a su horizonte evita vender en el peor momento." data-en="Markets rise and fall. A plan matched to your horizon avoids selling at the worst moment.">Los mercados suben y bajan. Un plan acorde a su horizonte evita vender en el peor momento.</p></div></div><p class="iv-src" data-es="Cifras brutas, antes de impuestos y comisiones. S&amp;P 500: rendimiento total con dividendos reinvertidos (S&amp;P Dow Jones Indices), convertido a pesos con el tipo de cambio FIX de cierre de cada año (Banco de México). En el periodo completo el tipo de cambio casi no cambió (20.62 a 20.27 pesos por dólar), aunque sí movió algunos años, como 2024. Pagaré: para ser conservadores usamos la tasa promedio anual de CETES a 28 días (Banco de México) reinvertida cada 28 días; en la práctica los pagarés bancarios suelen pagar menos. Rendimientos pasados no garantizan rendimientos futuros. Ilustración informativa; no es una recomendación de inversión." data-en="Gross figures, before taxes and fees. S&amp;P 500: total return with dividends reinvested (S&amp;P Dow Jones Indices), converted to pesos at each year-end FIX exchange rate (Banco de México). Over the full period the exchange rate barely changed (20.62 to 20.27 pesos per dollar), although it moved in some years, such as 2024. Bank note: to be conservative we use the annual average 28-day CETES rate (Banco de México) reinvested every 28 days; in practice bank notes usually pay less. Past performance does not guarantee future results. Illustration for information only; not an investment recommendation.">Cifras brutas, antes de impuestos y comisiones. S&amp;P 500: rendimiento total con dividendos reinvertidos (S&amp;P Dow Jones Indices), convertido a pesos con el tipo de cambio FIX de cierre de cada año (Banco de México). En el periodo completo el tipo de cambio casi no cambió (20.62 a 20.27 pesos por dólar), aunque sí movió algunos años, como 2024. Pagaré: para ser conservadores usamos la tasa promedio anual de CETES a 28 días (Banco de México) reinvertida cada 28 días; en la práctica los pagarés bancarios suelen pagar menos. Rendimientos pasados no garantizan rendimientos futuros. Ilustración informativa; no es una recomendación de inversión.</p></section><section class="block white" id="universos">  <div class="block-head">
+  </div><div class="iv-chart" id="iv-chart"><div class="iv-card"><div class="iv-top"><div class="iv-leg"><span><i style="background:#0d1f33"></i>S&amp;P 500 <span data-es="(en pesos)" data-en="(in pesos)">(en pesos)</span></span><span><i style="background:#9fb6cf"></i><span data-es="Pagaré bancario a 28 días" data-en="28-day bank note">Pagaré bancario a 28 días</span></span></div><div class="seg" role="group"><button type="button" aria-pressed="true" data-v="g" data-es="Crecimiento" data-en="Growth">Crecimiento</button><button type="button" aria-pressed="false" data-v="b" data-es="Año por año" data-en="Year by year">Año por año</button></div></div><div class="iv-plot" id="iv-plot"><svg class="iv-svg" id="iv-growth" viewBox="0 0 760 380" role="img" aria-label="Crecimiento de 100,000 pesos de 2016 a 2024: S&amp;P 500 $296,675, pagaré $185,879"><defs><linearGradient id="ivg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5f8a" stop-opacity=".22"/><stop offset="1" stop-color="#2d5f8a" stop-opacity="0"/></linearGradient></defs><line x1="70" x2="640" y1="278.2" y2="278.2" class="gl"/><text x="58" y="282.2" class="ax" text-anchor="end">$100k</text><line x1="70" x2="640" y1="220.4" y2="220.4" class="gl"/><text x="58" y="224.4" class="ax" text-anchor="end">$150k</text><line x1="70" x2="640" y1="162.7" y2="162.7" class="gl"/><text x="58" y="166.7" class="ax" text-anchor="end">$200k</text><line x1="70" x2="640" y1="104.9" y2="104.9" class="gl"/><text x="58" y="108.9" class="ax" text-anchor="end">$250k</text><line x1="70" x2="640" y1="47.1" y2="47.1" class="gl"/><text x="58" y="51.1" class="ax" text-anchor="end">$300k</text><text x="70.0" y="366" class="ax" text-anchor="middle">2016</text><text x="141.2" y="366" class="ax" text-anchor="middle">2017</text><text x="212.5" y="366" class="ax" text-anchor="middle">2018</text><text x="283.8" y="366" class="ax" text-anchor="middle">2019</text><text x="355.0" y="366" class="ax" text-anchor="middle">2020</text><text x="426.2" y="366" class="ax" text-anchor="middle">2021</text><text x="497.5" y="366" class="ax" text-anchor="middle">2022</text><text x="568.8" y="366" class="ax" text-anchor="middle">2023</text><text x="640.0" y="366" class="ax" text-anchor="middle">2024</text><path d="M70.0,336.0 L70.0,278.2 L141.2,258.7 L212.5,265.3 L283.8,232.0 L355.0,191.0 L426.2,124.5 L497.5,185.8 L568.8,164.8 L640.0,51.0 L640.0,336.0 Z" fill="url(#ivg)"/><polyline points="70.0,278.2 141.2,270.1 212.5,260.2 283.8,249.2 355.0,241.2 426.2,234.2 497.5,221.4 568.8,201.0 640.0,179.0" class="ln-b"/><polyline points="70.0,278.2 141.2,258.7 212.5,265.3 283.8,232.0 355.0,191.0 426.2,124.5 497.5,185.8 568.8,164.8 640.0,51.0" class="ln-s"/><circle cx="640.0" cy="51.0" r="5" class="d-s"/><circle cx="640.0" cy="179.0" r="5" class="d-b"/><text x="652.0" y="49.0" class="lab-s">$296,675</text><text x="652.0" y="66.0" class="lab-n">S&amp;P 500</text><text x="652.0" y="181.0" class="lab-b">$185,879</text><text x="652.0" y="198.0" class="lab-n" data-es="Pagaré" data-en="Bank note">Pagaré</text><line class="guide" x1="0" x2="0" y1="24" y2="336"/><circle class="hd hd-s" r="6"/><circle class="hd hd-b" r="6"/><rect class="hit" x="70" y="24" width="570" height="312" fill="transparent"/></svg><svg class="iv-svg" id="iv-bars" viewBox="0 0 760 380" role="img" aria-label="Rendimiento anual en pesos, 2017 a 2024"><line x1="56" x2="736" y1="299.3" y2="299.3" class="gl"/><text x="46" y="303.3" class="ax" text-anchor="end">-20%</text><line x1="56" x2="736" y1="262.6" y2="262.6" class="gl"/><text x="46" y="266.6" class="ax" text-anchor="end">-10%</text><line x1="56" x2="736" y1="225.9" y2="225.9" class="zl"/><text x="46" y="229.9" class="ax" text-anchor="end">0%</text><line x1="56" x2="736" y1="189.2" y2="189.2" class="gl"/><text x="46" y="193.2" class="ax" text-anchor="end">10%</text><line x1="56" x2="736" y1="152.5" y2="152.5" class="gl"/><text x="46" y="156.5" class="ax" text-anchor="end">20%</text><line x1="56" x2="736" y1="115.8" y2="115.8" class="gl"/><text x="46" y="119.8" class="ax" text-anchor="end">30%</text><line x1="56" x2="736" y1="79.1" y2="79.1" class="gl"/><text x="46" y="83.1" class="ax" text-anchor="end">40%</text><line x1="56" x2="736" y1="42.4" y2="42.4" class="gl"/><text x="46" y="46.4" class="ax" text-anchor="end">50%</text><rect x="71.0" y="163.8" width="25.5" height="62.0" class="b-s"/><rect x="100.5" y="200.2" width="25.5" height="25.7" class="b-b"/><text x="83.8" y="156.8" class="bv " text-anchor="middle">+17%</text><text x="98.5" y="366" class="ax" text-anchor="middle">2017</text><rect x="156.0" y="225.9" width="25.5" height="18.0" class="b-neg"/><rect x="185.5" y="196.5" width="25.5" height="29.4" class="b-b"/><text x="168.8" y="258.9" class="bv neg" text-anchor="middle">-5%</text><text x="183.5" y="366" class="ax" text-anchor="middle">2018</text><rect x="241.0" y="130.8" width="25.5" height="95.1" class="b-s"/><rect x="270.5" y="195.8" width="25.5" height="30.1" class="b-b"/><text x="253.8" y="123.8" class="bv " text-anchor="middle">+26%</text><text x="268.5" y="366" class="ax" text-anchor="middle">2019</text><rect x="326.0" y="133.0" width="25.5" height="92.9" class="b-s"/><rect x="355.5" y="205.7" width="25.5" height="20.2" class="b-b"/><text x="338.8" y="126.0" class="bv " text-anchor="middle">+25%</text><text x="353.5" y="366" class="ax" text-anchor="middle">2020</text><rect x="411.0" y="105.5" width="25.5" height="120.4" class="b-s"/><rect x="440.5" y="209.0" width="25.5" height="16.9" class="b-b"/><text x="423.8" y="98.5" class="bv " text-anchor="middle">+33%</text><text x="438.5" y="366" class="ax" text-anchor="middle">2021</text><rect x="496.0" y="225.9" width="25.5" height="83.7" class="b-neg"/><rect x="525.5" y="196.5" width="25.5" height="29.4" class="b-b"/><text x="508.8" y="324.6" class="bv neg" text-anchor="middle">-23%</text><text x="523.5" y="366" class="ax" text-anchor="middle">2022</text><rect x="581.0" y="188.8" width="25.5" height="37.1" class="b-s"/><rect x="610.5" y="182.2" width="25.5" height="43.7" class="b-b"/><text x="593.8" y="181.8" class="bv " text-anchor="middle">+10%</text><text x="608.5" y="366" class="ax" text-anchor="middle">2023</text><rect x="666.0" y="43.5" width="25.5" height="182.4" class="b-s"/><rect x="695.5" y="184.0" width="25.5" height="41.8" class="b-b"/><text x="678.8" y="36.5" class="bv " text-anchor="middle">+50%</text><text x="693.5" y="366" class="ax" text-anchor="middle">2024</text></svg><div class="iv-tip" id="iv-tip"></div></div></div><div class="iv-stats"><div class="iv-stat dark wide"><div class="n">$296,675</div><p data-es="Valor en 2024 de $100,000 invertidos a fines de 2016 en el S&amp;P 500, medido en pesos." data-en="2024 value of $100,000 invested at the end of 2016 in the S&amp;P 500, in pesos.">Valor en 2024 de $100,000 invertidos a fines de 2016 en el S&amp;P 500, medido en pesos.</p></div><div class="iv-stat"><div class="n">$185,879</div><p data-es="El mismo dinero en pagarés renovados cada 28 días." data-en="The same money in bank notes rolled over every 28 days.">El mismo dinero en pagarés renovados cada 28 días.</p></div><div class="iv-stat"><div class="n">14.6% <small>vs 8.1%</small></div><p data-es="Rendimiento anual compuesto." data-en="Compound annual return.">Rendimiento anual compuesto.</p></div><div class="iv-stat neg"><div class="n">-22.8%</div><p data-es="Peor año del S&amp;P 500 en pesos (2022). Por eso importa el horizonte." data-en="Worst S&amp;P 500 year in pesos (2022). That is why the horizon matters.">Peor año del S&amp;P 500 en pesos (2022). Por eso importa el horizonte.</p></div><div class="iv-stat"><div class="n">1.6x</div><p data-es="Más patrimonio al final del periodo." data-en="More wealth at the end of the period.">Más patrimonio al final del periodo.</p></div></div></div><div class="iv-why"><div class="icard"><span class="ib"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 0-14.9-3.5"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3.5"/><path d="M20 20v-4h-4"/></svg></span><h3 data-es="Interés compuesto" data-en="Compounding">Interés compuesto</h3><p data-es="Las ganancias generan nuevas ganancias. Unos puntos más al año hacen una gran diferencia con el tiempo." data-en="Gains earn new gains. A few extra points a year make a big difference over time.">Las ganancias generan nuevas ganancias. Unos puntos más al año hacen una gran diferencia con el tiempo.</p></div><div class="icard"><span class="ib"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21V11l5 3V11l5 3V8l8 4v9z"/><path d="M3 21h18"/><path d="M7 17h2M12 17h2M17 17h2"/></svg></span><h3 data-es="Ser dueño, no solo prestar" data-en="Owning, not just lending">Ser dueño, no solo prestar</h3><p data-es="En un pagaré usted le presta al banco. Con acciones es dueño de empresas que crecen y reparten utilidades." data-en="With a bank note you lend to the bank. With equities you own companies that grow and pay out profits.">En un pagaré usted le presta al banco. Con acciones es dueño de empresas que crecen y reparten utilidades.</p></div><div class="icard"><span class="ib"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3 data-es="Tiempo y disciplina" data-en="Time and discipline">Tiempo y disciplina</h3><p data-es="Los mercados suben y bajan. Un plan acorde a su horizonte evita vender en el peor momento." data-en="Markets rise and fall. A plan matched to your horizon avoids selling at the worst moment.">Los mercados suben y bajan. Un plan acorde a su horizonte evita vender en el peor momento.</p></div></div><p class="iv-src" data-es="Cifras brutas, antes de impuestos y comisiones. S&amp;P 500: rendimiento total con dividendos reinvertidos (S&amp;P Dow Jones Indices), convertido a pesos con el tipo de cambio FIX de cierre de cada año (Banco de México). En el periodo completo el tipo de cambio casi no cambió (20.62 a 20.27 pesos por dólar), aunque sí movió algunos años, como 2024. Pagaré: para ser conservadores usamos la tasa promedio anual de CETES a 28 días (Banco de México) reinvertida cada 28 días; en la práctica los pagarés bancarios suelen pagar menos. Rendimientos pasados no garantizan rendimientos futuros. Ilustración informativa; no es una recomendación de inversión." data-en="Gross figures, before taxes and fees. S&amp;P 500: total return with dividends reinvested (S&amp;P Dow Jones Indices), converted to pesos at each year-end FIX exchange rate (Banco de México). Over the full period the exchange rate barely changed (20.62 to 20.27 pesos per dollar), although it moved in some years, such as 2024. Bank note: to be conservative we use the annual average 28-day CETES rate (Banco de México) reinvested every 28 days; in practice bank notes usually pay less. Past performance does not guarantee future results. Illustration for information only; not an investment recommendation.">Cifras brutas, antes de impuestos y comisiones. S&amp;P 500: rendimiento total con dividendos reinvertidos (S&amp;P Dow Jones Indices), convertido a pesos con el tipo de cambio FIX de cierre de cada año (Banco de México). En el periodo completo el tipo de cambio casi no cambió (20.62 a 20.27 pesos por dólar), aunque sí movió algunos años, como 2024. Pagaré: para ser conservadores usamos la tasa promedio anual de CETES a 28 días (Banco de México) reinvertida cada 28 días; en la práctica los pagarés bancarios suelen pagar menos. Rendimientos pasados no garantizan rendimientos futuros. Ilustración informativa; no es una recomendación de inversión.</p><a class="try-sim" href="#simulador"><span data-es="Pruebe con sus propias cifras en el simulador" data-en="Try your own numbers in the simulator">Pruebe con sus propias cifras en el simulador</span><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></section><section class="block white" id="universos">  <div class="block-head">
     <div>
       <div class="section-tag" data-es="" data-en=""></div>
       <h2 data-es="Tres universos,<br><em>un solo portafolio.</em>" data-en="Three universes,<br><em>one portfolio.</em>">Tres universos,<br><em>un solo portafolio.</em></h2>
@@ -2045,7 +2190,80 @@
       <h2 data-es="El lenguaje de las inversiones,<br><em>explicado.</em>" data-en="The language of investing,<br><em>explained.</em>">El lenguaje de las inversiones,<br><em>explicado.</em></h2>
     </div>
     <p data-es="Los términos que escuchará al hablar de su portafolio, en palabras simples." data-en="The terms you will hear about your portfolio, in plain words.">Los términos que escuchará al hablar de su portafolio, en palabras simples.</p>
-  </div><div class="terms six"><div class="term"><h3 data-es="Benchmark" data-en="Benchmark">Benchmark</h3><p data-es="La vara de medir: una combinación de índices públicos que representa su perfil y contra la que se compara el portafolio." data-en="The yardstick: a mix of public indices that represents your profile and against which the portfolio is compared.">La vara de medir: una combinación de índices públicos que representa su perfil y contra la que se compara el portafolio.</p></div><div class="term"><h3 data-es="Diversificación" data-en="Diversification">Diversificación</h3><p data-es="Repartir el dinero entre activos que no se mueven igual, para que una caída no afecte todo al mismo tiempo." data-en="Spreading money across assets that do not move together, so a fall does not hit everything at once.">Repartir el dinero entre activos que no se mueven igual, para que una caída no afecte todo al mismo tiempo.</p></div><div class="term"><h3 data-es="Rebalanceo" data-en="Rebalancing">Rebalanceo</h3><p data-es="Regresar el portafolio a su mezcla objetivo cuando los mercados la mueven." data-en="Bringing the portfolio back to its target mix when markets move it.">Regresar el portafolio a su mezcla objetivo cuando los mercados la mueven.</p></div><div class="term"><h3 data-es="Liquidez" data-en="Liquidity">Liquidez</h3><p data-es="Qué tan rápido puede convertir una inversión en efectivo sin perder valor." data-en="How quickly an investment can be turned into cash without losing value.">Qué tan rápido puede convertir una inversión en efectivo sin perder valor.</p></div><div class="term"><h3 data-es="Inversionista calificado" data-en="Qualified investor">Inversionista calificado</h3><p data-es="Persona o empresa que cumple los montos mínimos de ingreso o patrimonio que fija la regulación para acceder a ciertos vehículos privados." data-en="A person or company that meets the minimum income or wealth set by regulation to access certain private vehicles.">Persona o empresa que cumple los montos mínimos de ingreso o patrimonio que fija la regulación para acceder a ciertos vehículos privados.</p></div><div class="term"><h3 data-es="Alfa" data-en="Alpha">Alfa</h3><p data-es="El rendimiento que la gestión agrega por encima del benchmark, una vez considerado el riesgo." data-en="The return management adds above the benchmark, after accounting for risk.">El rendimiento que la gestión agrega por encima del benchmark, una vez considerado el riesgo.</p></div></div></section><section class="block white"><div class="disc"><p data-es="Aer Advisors no recibe, custodia ni administra en depósito recursos de sus clientes. Las inversiones se mantienen siempre a nombre del cliente en instituciones financieras autorizadas, y Aer Advisors actúa mediante un contrato de servicios y un mandato que el cliente puede revocar." data-en="Aer Advisors does not receive, hold or take custody of client funds. Investments always remain in the client’s name at authorized financial institutions, and Aer Advisors acts under a services agreement and a mandate the client can revoke.">Aer Advisors no recibe, custodia ni administra en depósito recursos de sus clientes. Las inversiones se mantienen siempre a nombre del cliente en instituciones financieras autorizadas, y Aer Advisors actúa mediante un contrato de servicios y un mandato que el cliente puede revocar.</p><p data-es="Toda inversión implica riesgos, incluida la posible pérdida del capital invertido. Los rendimientos pasados no garantizan rendimientos futuros. Las cifras y mezclas de esta página son ilustrativas y no constituyen una oferta ni una recomendación de inversión; cualquier recomendación se hace de forma personalizada, conforme a su perfil de inversionista y por escrito." data-en="All investments carry risk, including the possible loss of the capital invested. Past performance does not guarantee future results. The figures and mixes on this page are illustrative and are not an offer or an investment recommendation; any recommendation is made individually, based on your investor profile and in writing.">Toda inversión implica riesgos, incluida la posible pérdida del capital invertido. Los rendimientos pasados no garantizan rendimientos futuros. Las cifras y mezclas de esta página son ilustrativas y no constituyen una oferta ni una recomendación de inversión; cualquier recomendación se hace de forma personalizada, conforme a su perfil de inversionista y por escrito.</p><p data-es="Las inversiones en capital privado, real estate y venture capital son de baja liquidez y largo plazo, y están disponibles solo para quienes cumplen los requisitos de cada vehículo." data-en="Private equity, real estate and venture capital investments are illiquid and long-term, and are available only to those who meet each vehicle’s requirements.">Las inversiones en capital privado, real estate y venture capital son de baja liquidez y largo plazo, y están disponibles solo para quienes cumplen los requisitos de cada vehículo.</p></div></section><section class="block">  <div class="block-head">
+  </div><div class="terms six"><div class="term"><h3 data-es="Benchmark" data-en="Benchmark">Benchmark</h3><p data-es="La vara de medir: una combinación de índices públicos que representa su perfil y contra la que se compara el portafolio." data-en="The yardstick: a mix of public indices that represents your profile and against which the portfolio is compared.">La vara de medir: una combinación de índices públicos que representa su perfil y contra la que se compara el portafolio.</p></div><div class="term"><h3 data-es="Diversificación" data-en="Diversification">Diversificación</h3><p data-es="Repartir el dinero entre activos que no se mueven igual, para que una caída no afecte todo al mismo tiempo." data-en="Spreading money across assets that do not move together, so a fall does not hit everything at once.">Repartir el dinero entre activos que no se mueven igual, para que una caída no afecte todo al mismo tiempo.</p></div><div class="term"><h3 data-es="Rebalanceo" data-en="Rebalancing">Rebalanceo</h3><p data-es="Regresar el portafolio a su mezcla objetivo cuando los mercados la mueven." data-en="Bringing the portfolio back to its target mix when markets move it.">Regresar el portafolio a su mezcla objetivo cuando los mercados la mueven.</p></div><div class="term"><h3 data-es="Liquidez" data-en="Liquidity">Liquidez</h3><p data-es="Qué tan rápido puede convertir una inversión en efectivo sin perder valor." data-en="How quickly an investment can be turned into cash without losing value.">Qué tan rápido puede convertir una inversión en efectivo sin perder valor.</p></div><div class="term"><h3 data-es="Inversionista calificado" data-en="Qualified investor">Inversionista calificado</h3><p data-es="Persona o empresa que cumple los montos mínimos de ingreso o patrimonio que fija la regulación para acceder a ciertos vehículos privados." data-en="A person or company that meets the minimum income or wealth set by regulation to access certain private vehicles.">Persona o empresa que cumple los montos mínimos de ingreso o patrimonio que fija la regulación para acceder a ciertos vehículos privados.</p></div><div class="term"><h3 data-es="Alfa" data-en="Alpha">Alfa</h3><p data-es="El rendimiento que la gestión agrega por encima del benchmark, una vez considerado el riesgo." data-en="The return management adds above the benchmark, after accounting for risk.">El rendimiento que la gestión agrega por encima del benchmark, una vez considerado el riesgo.</p></div></div></section>
+<section class="block calc-sec" id="simulador">
+  <div class="block-head">
+    <div>
+      <div class="section-tag" data-es="" data-en=""></div>
+      <h2 data-es="Simule el crecimiento<br><em>de su ahorro.</em>" data-en="Simulate how<br><em>your savings grow.</em>">Simule el crecimiento<br><em>de su ahorro.</em></h2>
+    </div>
+    <p data-es="Mueva los controles y vea, año por año, la diferencia entre dejar su dinero en un pagaré o en CETES y tenerlo en un portafolio diversificado." data-en="Move the controls and see, year by year, the difference between keeping your money in a bank note or CETES and having it in a diversified portfolio.">Mueva los controles y vea, año por año, la diferencia entre dejar su dinero en un pagaré o en CETES y tenerlo en un portafolio diversificado.</p>
+  </div>
+  <div class="calc" id="calc">
+    <div class="calc-in">
+      <div class="presets" id="c-presets"><button type="button" data-a="50000" data-m="3000" data-y="15" data-es="Empiezo con poco" data-en="Starting small">Empiezo con poco</button><button type="button" data-a="1000000" data-m="0" data-y="10" data-es="Mis ahorros en el banco" data-en="My savings at the bank">Mis ahorros en el banco</button><button type="button" data-a="300000" data-m="10000" data-y="25" data-es="Mi retiro" data-en="My retirement">Mi retiro</button><button type="button" data-a="20000000" data-m="0" data-y="10" data-es="Vendí mi empresa" data-en="I sold my company">Vendí mi empresa</button></div>
+      <div>
+        <div class="c-lbl"><span data-es="Monto inicial" data-en="Initial amount">Monto inicial</span><input class="c-val" id="v-a" inputmode="numeric" aria-label="Monto inicial"></div>
+        <input type="range" class="c-range" id="r-a" min="0" max="1000" step="1" aria-label="Monto inicial">
+        <div class="c-ticks"><span>$10 mil</span><span>$50 millones</span></div>
+      </div>
+      <div>
+        <div class="c-lbl"><span data-es="Aportación mensual" data-en="Monthly contribution">Aportación mensual</span><input class="c-val" id="v-m" inputmode="numeric" aria-label="Aportación mensual"></div>
+        <input type="range" class="c-range" id="r-m" min="0" max="1000" step="1" aria-label="Aportación mensual">
+        <div class="c-ticks"><span>$0</span><span>$500 mil</span></div>
+      </div>
+      <div>
+        <div class="c-lbl"><span data-es="Plazo" data-en="Horizon">Plazo</span><input class="c-val" id="v-y" inputmode="numeric" aria-label="Plazo"></div>
+        <input type="range" class="c-range" id="r-y" min="1" max="30" step="1" aria-label="Plazo">
+        <div class="c-ticks"><span data-es="1 año" data-en="1 year">1 año</span><span data-es="30 años" data-en="30 years">30 años</span></div>
+      </div>
+      <div>
+        <div class="c-lbl"><span data-es="Perfil del portafolio" data-en="Portfolio profile">Perfil del portafolio</span></div>
+        <div class="c-seg" id="c-prof"><button type="button" aria-pressed="false" data-p="conservador" data-es="Conservador" data-en="Conservative">Conservador</button><button type="button" aria-pressed="true" data-p="balanceado" data-es="Balanceado" data-en="Balanced">Balanceado</button><button type="button" aria-pressed="false" data-p="crecimiento" data-es="Crecimiento" data-en="Growth">Crecimiento</button><button type="button" aria-pressed="false" data-p="patrimonial" data-es="Patrimonial" data-en="Legacy">Patrimonial</button></div>
+      </div>
+      <div>
+        <div class="c-lbl"><span data-es="Comparar contra" data-en="Compare with">Comparar contra</span></div>
+        <div class="c-seg two" id="c-safe"><button type="button" aria-pressed="true" data-s="pagare" data-es="Pagaré bancario" data-en="Bank note">Pagaré bancario</button><button type="button" aria-pressed="false" data-s="cetes" data-es="CETES" data-en="CETES">CETES</button></div>
+      </div>
+      <label class="c-switch"><span data-es="Ver en pesos de hoy (descontando inflación)" data-en="Show in today’s pesos (after inflation)">Ver en pesos de hoy (descontando inflación)</span><input type="checkbox" id="c-real"><i></i></label>
+      <details class="c-sup"><summary data-es="Supuestos del simulador" data-en="Simulator assumptions">Supuestos del simulador</summary>
+        <div class="grid"><label><span data-es="Conservador (% anual)" data-en="Conservative (% a year)">Conservador (% anual)</span><input type="number" step="0.1" min="0" max="30" data-r="conservador" value="8.0"></label><label><span data-es="Balanceado (% anual)" data-en="Balanced (% a year)">Balanceado (% anual)</span><input type="number" step="0.1" min="0" max="30" data-r="balanceado" value="9.5"></label><label><span data-es="Crecimiento (% anual)" data-en="Growth (% a year)">Crecimiento (% anual)</span><input type="number" step="0.1" min="0" max="30" data-r="crecimiento" value="10.5"></label><label><span data-es="Patrimonial (% anual)" data-en="Legacy (% a year)">Patrimonial (% anual)</span><input type="number" step="0.1" min="0" max="30" data-r="patrimonial" value="11.0"></label><label><span data-es="Pagaré bancario (% anual)" data-en="Bank note (% a year)">Pagaré bancario (% anual)</span><input type="number" step="0.1" min="0" max="30" data-r="pagare" value="3.5"></label><label><span data-es="CETES (% anual)" data-en="CETES (% a year)">CETES (% anual)</span><input type="number" step="0.1" min="0" max="30" data-r="cetes" value="6.2"></label><label><span data-es="Inflación (% anual)" data-en="Inflation (% a year)">Inflación (% anual)</span><input type="number" step="0.1" min="0" max="20" data-r="infl" value="4.0"></label></div>
+        <p data-es="Rendimientos esperados de largo plazo, ilustrativos, en pesos y antes de impuestos y comisiones. Se basan en rendimientos históricos de deuda gubernamental mexicana y de acciones globales medidas en pesos. El pagaré usa una tasa típica de mercado; CETES, la última subasta a 28 días (6.2%, diciembre de 2026). Puede cambiarlos con sus propias cifras." data-en="Illustrative long-term expected returns, in pesos and before taxes and fees, based on historical returns of Mexican government debt and global equities measured in pesos. The bank note uses a typical market rate; CETES, the latest 28-day auction (6.2%, December 2026). You can change them with your own figures.">Rendimientos esperados de largo plazo, ilustrativos, en pesos y antes de impuestos y comisiones. Se basan en rendimientos históricos de deuda gubernamental mexicana y de acciones globales medidas en pesos. El pagaré usa una tasa típica de mercado; CETES, la última subasta a 28 días (6.2%, diciembre de 2026). Puede cambiarlos con sus propias cifras.</p>
+      </details>
+    </div>
+    <div class="calc-out">
+      <div class="kpis">
+        <div class="kpi main" id="k-pf"><small id="k-pf-l">Portafolio</small><b id="k-pf-v">$0</b><em id="k-pf-r"></em></div>
+        <div class="kpi" id="k-sf"><small id="k-sf-l">Pagaré</small><b id="k-sf-v">$0</b><em id="k-sf-r"></em></div>
+        <div class="kpi gain" id="k-df"><small data-es="Diferencia a su favor" data-en="Difference in your favor">Diferencia a su favor</small><b id="k-df-v">$0</b><em id="k-df-r"></em></div>
+      </div>
+      <div class="c-chart-wrap" id="c-wrap">
+        <div class="c-leg"><span><i style="background:#f5f4f1"></i><span id="lg-pf">Portafolio</span></span><span><i class="band"></i><span data-es="Rango probable" data-en="Likely range">Rango probable</span></span>
+          <span><i style="background:#6d93b9"></i><span id="lg-sf">Pagaré</span></span><span><i style="background:#8ea3bb;height:2px"></i><span data-es="Lo que usted aportó" data-en="What you put in">Lo que usted aportó</span></span></div>
+        <svg id="c-svg" viewBox="0 0 640 300" role="img" aria-label="Simulación del crecimiento del ahorro">
+          <defs><linearGradient id="cpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f4f1" stop-opacity=".14"/><stop offset="1" stop-color="#f5f4f1" stop-opacity="0"/></linearGradient></defs>
+          <g id="c-grid"></g>
+          <path class="band" id="p-band"/><path class="area" id="p-area"/><path class="ct" id="p-ct"/><path class="sf" id="p-sf"/><path class="pf" id="p-pf"/>
+          <line class="guide" id="c-guide" y1="12" y2="262"/><circle class="hd" id="h-pf" r="6" fill="#f5f4f1"/><circle class="hd" id="h-sf" r="6" fill="#6d93b9"/>
+          <rect id="c-hit" x="56" y="12" width="560" height="250" fill="transparent" style="cursor:crosshair"/>
+        </svg>
+        <div class="c-tip" id="c-tip"></div>
+      </div>
+      <div class="c-comp">
+        <div class="row"><span id="cb-pf-l">Portafolio</span><div class="bar"><span class="a" id="cb-pf-a"></span><span class="g" id="cb-pf-g"></span></div></div>
+        <div class="row"><span id="cb-sf-l">Pagaré</span><div class="bar"><span class="a" id="cb-sf-a"></span><span class="g2" id="cb-sf-g"></span></div></div>
+        <div class="k"><span><i style="background:#8ea3bb"></i><span data-es="Lo que aportó" data-en="What you put in">Lo que aportó</span></span><span><i style="background:#f5f4f1"></i><span data-es="Lo que generó su dinero" data-en="What your money earned">Lo que generó su dinero</span></span></div>
+      </div>
+      <p class="c-insight" id="c-insight"></p>
+      <div class="c-foot">
+        <a class="btn-fill" id="c-cta" href="contacto.html?servicio=portafolios" data-es="Diseñar mi portafolio" data-en="Design my portfolio">Diseñar mi portafolio</a>
+        <p data-es="Ejercicio ilustrativo, sin compromiso. Su información no se guarda." data-en="Illustrative exercise, no commitment. Your information is not stored.">Ejercicio ilustrativo, sin compromiso. Su información no se guarda.</p>
+      </div>
+    </div>
+  </div>
+  <p class="c-disc" data-es="El simulador usa supuestos de rendimiento promedio y un rango probable (aproximadamente 8 de cada 10 escenarios) calculado con la volatilidad típica de cada perfil. No es una promesa ni una proyección de rendimiento: los mercados pueden subir o bajar y el resultado real puede quedar fuera del rango. Cifras antes de impuestos y comisiones. No constituye una recomendación de inversión." data-en="The simulator uses average return assumptions and a likely range (roughly 8 in 10 scenarios) based on each profile’s typical volatility. It is not a promise or a return forecast: markets can rise or fall and actual results may fall outside the range. Figures before taxes and fees. Not an investment recommendation.">El simulador usa supuestos de rendimiento promedio y un rango probable (aproximadamente 8 de cada 10 escenarios) calculado con la volatilidad típica de cada perfil. No es una promesa ni una proyección de rendimiento: los mercados pueden subir o bajar y el resultado real puede quedar fuera del rango. Cifras antes de impuestos y comisiones. No constituye una recomendación de inversión.</p>
+</section>
+<section class="block white"><div class="disc"><p data-es="Aer Advisors no recibe, custodia ni administra en depósito recursos de sus clientes. Las inversiones se mantienen siempre a nombre del cliente en instituciones financieras autorizadas, y Aer Advisors actúa mediante un contrato de servicios y un mandato que el cliente puede revocar." data-en="Aer Advisors does not receive, hold or take custody of client funds. Investments always remain in the client’s name at authorized financial institutions, and Aer Advisors acts under a services agreement and a mandate the client can revoke.">Aer Advisors no recibe, custodia ni administra en depósito recursos de sus clientes. Las inversiones se mantienen siempre a nombre del cliente en instituciones financieras autorizadas, y Aer Advisors actúa mediante un contrato de servicios y un mandato que el cliente puede revocar.</p><p data-es="Toda inversión implica riesgos, incluida la posible pérdida del capital invertido. Los rendimientos pasados no garantizan rendimientos futuros. Las cifras y mezclas de esta página son ilustrativas y no constituyen una oferta ni una recomendación de inversión; cualquier recomendación se hace de forma personalizada, conforme a su perfil de inversionista y por escrito." data-en="All investments carry risk, including the possible loss of the capital invested. Past performance does not guarantee future results. The figures and mixes on this page are illustrative and are not an offer or an investment recommendation; any recommendation is made individually, based on your investor profile and in writing.">Toda inversión implica riesgos, incluida la posible pérdida del capital invertido. Los rendimientos pasados no garantizan rendimientos futuros. Las cifras y mezclas de esta página son ilustrativas y no constituyen una oferta ni una recomendación de inversión; cualquier recomendación se hace de forma personalizada, conforme a su perfil de inversionista y por escrito.</p><p data-es="Las inversiones en capital privado, real estate y venture capital son de baja liquidez y largo plazo, y están disponibles solo para quienes cumplen los requisitos de cada vehículo." data-en="Private equity, real estate and venture capital investments are illiquid and long-term, and are available only to those who meet each vehicle’s requirements.">Las inversiones en capital privado, real estate y venture capital son de baja liquidez y largo plazo, y están disponibles solo para quienes cumplen los requisitos de cada vehículo.</p></div></section><section class="block">  <div class="block-head">
     <div>
       <div class="section-tag" data-es="" data-en=""></div>
       <h2 data-es="Una sola firma,<br><em>el panorama completo.</em>" data-en="One firm,<br><em>the full picture.</em>">Una sola firma,<br><em>el panorama completo.</em></h2>
@@ -2202,6 +2420,165 @@
       if (prev) prev(lang);
       setTimeout(function () { var on = document.querySelector('#prof-btns button[aria-pressed="true"]'); if (on) document.getElementById('donut-t').textContent = on.querySelector('span').textContent; applyMode(); }, 0);
     };
+  })();
+</script>
+<script>
+  (function () {
+    var root = document.getElementById('calc'); if (!root) return;
+    var PROF = {"conservador": {"es": "Conservador", "en": "Conservative", "r": 8.0, "v": 6.0}, "balanceado": {"es": "Balanceado", "en": "Balanced", "r": 9.5, "v": 10.0}, "crecimiento": {"es": "Crecimiento", "en": "Growth", "r": 10.5, "v": 14.0}, "patrimonial": {"es": "Patrimonial", "en": "Legacy", "r": 11.0, "v": 13.0}};
+    var SAFE = {"pagare": {"es": "Pagaré bancario", "en": "Bank note", "r": 3.5}, "cetes": {"es": "CETES", "en": "CETES", "r": 6.2}};
+    var INFL = 4.0;
+    var S = { a: 1000000, m: 5000, y: 10, p: 'balanceado', s: 'pagare', real: false };
+    var en = function () { return document.documentElement.lang === 'en'; };
+    var $ = function (id) { return document.getElementById(id); };
+    function money(v) {
+      v = Math.round(v); var a = Math.abs(v);
+      if (a >= 1e6) return (v < 0 ? '-' : '') + '$' + (a / 1e6).toLocaleString(en() ? 'en-US' : 'es-MX', { maximumFractionDigits: a >= 1e8 ? 0 : (a >= 1e7 ? 1 : 2) }) + (en() ? 'M' : ' M');
+      return (v < 0 ? '-' : '') + '$' + a.toLocaleString('es-MX');
+    }
+    function axm(v) { if (v >= 1e6) return '$' + (+(v / 1e6).toFixed(1)) + 'M'; if (v >= 1e3) return '$' + Math.round(v / 1e3) + 'k'; return '$' + Math.round(v); }
+    var full = function (v) { return '$' + Math.round(v).toLocaleString('es-MX'); };
+    // log scale for amount sliders
+    var AMIN = 10000, AMAX = 50000000, MMAX = 500000;
+    var a2r = function (a) { return Math.round(Math.log(a / AMIN) / Math.log(AMAX / AMIN) * 1000); };
+    var r2a = function (r) { var v = AMIN * Math.pow(AMAX / AMIN, r / 1000); return nice(v); };
+    var m2r = function (m) { return m <= 0 ? 0 : Math.round(Math.log(1 + m / 500) / Math.log(1 + MMAX / 500) * 1000); };
+    var r2m = function (r) { return r <= 0 ? 0 : nice(500 * (Math.pow(1 + MMAX / 500, r / 1000) - 1)); };
+    function nice(v) { var p = Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.max(v, 1))) - 1)); return Math.round(v / p) * p; }
+    function rate(id) { var i = root.querySelector('[data-r="' + id + '"]'); var x = parseFloat(i && i.value); return isFinite(x) ? x : 0; }
+
+    // future value with monthly contributions; returns yearly points
+    function path(R, years, real) {
+      var out = [S.a], b = S.a, rm = Math.pow(1 + R / 100, 1 / 12) - 1, inf = 1 + rate('infl') / 100;
+      for (var y = 1; y <= years; y++) {
+        for (var k = 0; k < 12; k++) b = b * (1 + rm) + S.m;
+        out.push(real ? b / Math.pow(inf, y) : b);
+      }
+      return out;
+    }
+    function fvAt(R, t) { var b = S.a, rm = Math.pow(1 + R / 100, 1 / 12) - 1; for (var k = 0; k < 12 * t; k++) b = b * (1 + rm) + S.m; return b; }
+    function band(mu, vol, years, real, z) {
+      var lo = [S.a], hi = [S.a], inf = 1 + rate('infl') / 100;
+      for (var t = 1; t <= years; t++) {
+        var d = z * vol / Math.sqrt(t), f = real ? Math.pow(inf, t) : 1;
+        lo.push(fvAt(mu - d, t) / f); hi.push(fvAt(mu + d, t) / f);
+      }
+      return [lo, hi];
+    }
+    function contrib(years, real) {
+      var out = [S.a], inf = 1 + rate('infl') / 100;
+      for (var y = 1; y <= years; y++) out.push(S.a + S.m * 12 * y);
+      return out;
+    }
+
+    // number tween
+    var cur = {};
+    function tween(id, to, fmt) {
+      var el = $(id), from = cur[id] == null ? to : cur[id], t0 = performance.now(), dur = 550;
+      cur[id] = to;
+      if (from === to) { el.textContent = fmt(to); return; }
+      el.parentNode.classList.remove('bump'); void el.parentNode.offsetWidth; el.parentNode.classList.add('bump');
+      (function step(t) {
+        var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = fmt(from + (to - from) * e);
+        if (k < 1) requestAnimationFrame(step);
+      })(t0);
+    }
+
+    var W = 640, H = 300, L = 56, Rr = 24, T = 12, B = 38, last = null, svg = $('c-svg');
+    function draw() {
+      var p = PROF[S.p], sf = SAFE[S.s], mu = rate(S.p), vol = p.v, sr = rate(S.s), yrs = S.y, real = S.real;
+      var pf = path(mu, yrs, real), sp = path(sr, yrs, real), ct = contrib(yrs, real), bd = band(mu, vol, yrs, real, 1.2816);
+      var maxV = Math.max.apply(null, bd[1].concat(pf, sp)) * 1.06;
+      var step = (function () { var raw = maxV / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / p10; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p10; })();
+      var top = step * Math.ceil(maxV / step);
+      var X = function (i) { return L + i * (W - L - Rr) / yrs; }, Y = function (v) { return T + (1 - v / top) * (H - T - B); };
+      var line = function (arr) { return 'M' + arr.map(function (v, i) { return X(i).toFixed(1) + ',' + Y(v).toFixed(1); }).join(' L'); };
+      var g = '';
+      for (var v = 0; v <= top + 1; v += step) g += '<line class="gl" x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/><text class="ax" x="' + (L - 8) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + axm(v) + '</text>';
+      var narrow = svg.getBoundingClientRect().width < 520;
+      var every = narrow ? (yrs <= 5 ? 1 : yrs <= 10 ? 2 : yrs <= 20 ? 5 : 10) : (yrs <= 10 ? 1 : yrs <= 20 ? 2 : 5);
+      for (var i = 0; i <= yrs; i++) if (i % every === 0 || i === yrs) g += '<text class="ax" x="' + X(i).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle">' + (i === 0 ? (en() ? 'Today' : 'Hoy') : (en() ? 'Yr ' : 'Año ') + i) + '</text>';
+      $('c-grid').innerHTML = g;
+      $('p-band').setAttribute('d', line(bd[1]) + ' L' + bd[0].map(function (v, i) { return X(i).toFixed(1) + ',' + Y(v).toFixed(1); }).reverse().join(' L') + ' Z');
+      $('p-area').setAttribute('d', line(pf) + ' L' + X(yrs).toFixed(1) + ',' + Y(0) + ' L' + X(0) + ',' + Y(0) + ' Z');
+      $('p-pf').setAttribute('d', line(pf)); $('p-sf').setAttribute('d', line(sp)); $('p-ct').setAttribute('d', line(ct));
+      last = { pf: pf, sp: sp, ct: ct, lo: bd[0], hi: bd[1], X: X, Y: Y };
+
+      var l = en() ? 'en' : 'es', F = pf[yrs], Sf = sp[yrs], C = ct[yrs], D = F - Sf;
+      $('k-pf-l').textContent = (en() ? 'Portfolio · ' : 'Portafolio · ') + p[l]; $('k-sf-l').textContent = sf[l];
+      $('lg-pf').textContent = (en() ? 'Portfolio ' : 'Portafolio ') + p[l].toLowerCase(); $('lg-sf').textContent = sf[l];
+      $('cb-pf-l').textContent = (en() ? 'Portfolio' : 'Portafolio'); $('cb-sf-l').textContent = sf[l];
+      tween('k-pf-v', F, money); tween('k-sf-v', Sf, money); tween('k-df-v', D, function (x) { return (x >= 0 ? '+' : '') + money(x); });
+      $('k-pf-r').textContent = (en() ? 'Likely range ' : 'Rango probable ') + money(bd[0][yrs]) + ' – ' + money(bd[1][yrs]);
+      $('k-sf-r').textContent = (en() ? 'At ' : 'Al ') + sr.toFixed(1) + (en() ? '% a year' : '% anual');
+      $('k-df-r').textContent = Sf > 0 ? ((F / Sf - 1) * 100).toFixed(0) + (en() ? '% more wealth' : '% más patrimonio') : '';
+      var mx = Math.max(F, Sf, 1);
+      $('cb-pf-a').style.width = (Math.min(C, F) / mx * 100) + '%'; $('cb-pf-g').style.width = (Math.max(F - C, 0) / mx * 100) + '%';
+      $('cb-sf-a').style.width = (Math.min(C, Sf) / mx * 100) + '%'; $('cb-sf-g').style.width = (Math.max(Sf - C, 0) / mx * 100) + '%';
+      var perPf = C > 0 ? F / C : 0, perSf = C > 0 ? Sf / C : 0;
+      var yrsTxt = yrs + (en() ? (yrs === 1 ? ' year' : ' years') : (yrs === 1 ? ' año' : ' años'));
+      $('c-insight').innerHTML = en()
+        ? 'In ' + yrsTxt + ', every peso you put in would become <b>$' + perPf.toFixed(2) + '</b> in the portfolio and <b>$' + perSf.toFixed(2) + '</b> in ' + sf.en + (real ? ', in today’s pesos.' : '.')
+        : 'En ' + yrsTxt + ', cada peso que aporte se convertiría en <b>$' + perPf.toFixed(2) + '</b> con el portafolio y en <b>$' + perSf.toFixed(2) + '</b> en ' + (S.s === 'pagare' ? 'el pagaré' : 'CETES') + (real ? ', en pesos de hoy.' : '.');
+      if (real && perSf < 1) $('c-insight').innerHTML += en() ? ' In other words, in ' + sf.en + ' your money <b>loses purchasing power</b>.' : ' Es decir, en ' + (S.s === 'pagare' ? 'el pagaré' : 'CETES') + ' su dinero <b>pierde poder de compra</b>.';
+    }
+
+    // controls
+    function setRange(el, r) { el.value = r; el.style.setProperty('--p', (r - el.min) / (el.max - el.min) * 100 + '%'); }
+    function syncInputs() {
+      setRange($('r-a'), a2r(S.a)); setRange($('r-m'), m2r(S.m)); setRange($('r-y'), S.y);
+      if (document.activeElement !== $('v-a')) $('v-a').value = full(S.a);
+      if (document.activeElement !== $('v-m')) $('v-m').value = full(S.m);
+      if (document.activeElement !== $('v-y')) $('v-y').value = S.y + (en() ? (S.y === 1 ? ' year' : ' years') : (S.y === 1 ? ' año' : ' años'));
+    }
+    function update() { syncInputs(); draw(); }
+    function clearPreset() { root.querySelectorAll('#c-presets button').forEach(function (b) { b.classList.remove('on'); }); }
+    $('r-a').addEventListener('input', function () { S.a = r2a(+this.value); clearPreset(); update(); });
+    $('r-m').addEventListener('input', function () { S.m = r2m(+this.value); clearPreset(); update(); });
+    $('r-y').addEventListener('input', function () { S.y = +this.value; clearPreset(); update(); });
+    function num(el, min, max, key) {
+      el.addEventListener('focus', function () { el.value = String(S[key]); el.select(); });
+      el.addEventListener('change', function () { var v = parseFloat(String(el.value).replace(/[^0-9.]/g, '')); if (isFinite(v)) S[key] = Math.min(max, Math.max(min, Math.round(v))); clearPreset(); el.blur(); update(); });
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter') el.blur(); });
+      el.addEventListener('blur', function () { update(); });
+    }
+    num($('v-a'), 0, 1e9, 'a'); num($('v-m'), 0, 1e8, 'm'); num($('v-y'), 1, 50, 'y');
+    root.querySelectorAll('#c-prof button').forEach(function (b) { b.addEventListener('click', function () {
+      S.p = b.getAttribute('data-p'); root.querySelectorAll('#c-prof button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); draw(); }); });
+    root.querySelectorAll('#c-safe button').forEach(function (b) { b.addEventListener('click', function () {
+      S.s = b.getAttribute('data-s'); root.querySelectorAll('#c-safe button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); draw(); }); });
+    $('c-real').addEventListener('change', function () { S.real = this.checked; draw(); });
+    root.querySelectorAll('.c-sup input').forEach(function (i) { i.addEventListener('input', draw); });
+    root.querySelectorAll('#c-presets button').forEach(function (b) { b.addEventListener('click', function () {
+      S.a = +b.getAttribute('data-a'); S.m = +b.getAttribute('data-m'); S.y = +b.getAttribute('data-y');
+      clearPreset(); b.classList.add('on'); update(); }); });
+
+    // hover
+    var wrap = $('c-wrap'), tip = $('c-tip');
+    function move(e) {
+      if (!last) return;
+      var r = svg.getBoundingClientRect(), sx = (e.clientX - r.left) / r.width * W;
+      var i = Math.max(0, Math.min(S.y, Math.round((sx - L) / ((W - L - Rr) / S.y)))), x = last.X(i);
+      $('c-guide').setAttribute('x1', x); $('c-guide').setAttribute('x2', x);
+      $('h-pf').setAttribute('cx', x); $('h-pf').setAttribute('cy', last.Y(last.pf[i])); $('h-sf').setAttribute('cx', x); $('h-sf').setAttribute('cy', last.Y(last.sp[i]));
+      var sfl = SAFE[S.s][en() ? 'en' : 'es'];
+      tip.innerHTML = '<b>' + (i === 0 ? (en() ? 'Today' : 'Hoy') : (en() ? 'Year ' : 'Año ') + i) + '</b>' +
+        '<i style="background:#0d1f33"></i>' + (en() ? 'Portfolio: ' : 'Portafolio: ') + full(last.pf[i]) +
+        '<br><i style="background:#6d93b9"></i>' + sfl + ': ' + full(last.sp[i]) +
+        '<br><i style="background:#8ea3bb"></i>' + (en() ? 'Put in: ' : 'Aportado: ') + full(last.ct[i]);
+      tip.style.left = Math.max(95, Math.min(r.width - 95, x / W * r.width)) + 'px'; tip.style.top = (last.Y(last.pf[i]) / H * r.height) + 'px';
+      svg.classList.add('hover'); wrap.classList.add('hover');
+    }
+    function out() { svg.classList.remove('hover'); wrap.classList.remove('hover'); }
+    $('c-hit').addEventListener('mousemove', move); $('c-hit').addEventListener('mouseleave', out);
+    $('c-hit').addEventListener('touchstart', function (e) { move(e.touches[0]); }, { passive: true });
+    $('c-hit').addEventListener('touchmove', function (e) { move(e.touches[0]); }, { passive: true });
+    svg.addEventListener('touchend', function () { setTimeout(out, 1200); });
+
+    var prevLang = window.onLangChange;
+    window.onLangChange = function (lang) { if (prevLang) prevLang(lang); setTimeout(update, 0); };
+    update();
   })();
 </script>
 <script>
