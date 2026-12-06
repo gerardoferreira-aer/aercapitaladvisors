@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /gracias.html
-Disallow: /articulo-plantilla.html
-
-Sitemap: https://www.aercapitaladvisors.com/sitemap.xml
