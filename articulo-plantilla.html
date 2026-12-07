@@ -1357,6 +1357,11 @@
   .form-actions { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-top: 8px; }
   .form-actions button { border: 0; cursor: pointer; }
   .form-note { font-size: 0.8rem; color: var(--ink-soft); }
+  .form-fallback { grid-column: 1 / -1; margin-top: 22px; padding: 18px 20px; border-left: 3px solid #b5473a; background: #fbf3f1; font-size: 0.9rem; line-height: 1.6; color: var(--ink); }
+  .form-fallback .ff-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 8px; }
+  .form-fallback .ff-actions a { text-decoration: none; }
+  .form-fallback .btn-outline { color: #0d1f33; border-color: #0d1f33; }
+  .form-fallback .ff-mail { font-size: 0.8rem; color: var(--ink-soft); }
   .hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
   @media (max-width: 900px) { .fgrid { grid-template-columns: 1fr; } .form-box { padding: 32px 24px; } }
   @media (max-width: 520px) { .needs { grid-template-columns: 1fr; } }
@@ -2661,8 +2666,58 @@
     else if (h.indexOf('mailto:') === 0) gtag('event', 'contacto_correo');
     else if (h.indexOf('linkedin.com') > -1) gtag('event', 'clic_linkedin');
   });
+  // forms: send in the background; if the form service does not answer, offer email and calendar instead of an error page
   document.addEventListener('submit', function (e) {
-    if (window.gtag) gtag('event', 'generate_lead', { form_id: e.target.id || 'suscripcion_blog' });
+    var f = e.target, act = f.getAttribute('action') || '', fid = f.id || 'suscripcion_blog';
+    if (act.indexOf('formsubmit.co/') < 0 || !window.fetch || e.defaultPrevented) { if (window.gtag) gtag('event', 'generate_lead', { form_id: fid }); return; }
+    e.preventDefault();
+    var en = document.documentElement.lang === 'en', btn = f.querySelector('button[type=submit]'), NL = String.fromCharCode(10);
+    if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; }
+    var old = f.querySelector('.form-fallback'); if (old) old.remove();
+    var data = {}, lines = [];
+    [].forEach.call(f.elements, function (el) {
+      if (!el.name || el.type === 'checkbox' || el.type === 'submit' || el.name === '_honey') return;
+      data[el.name] = el.value;
+      if (el.name.charAt(0) !== '_' && el.value) lines.push(el.name + ': ' + el.value);
+    });
+    if (f.querySelector('[name=_honey]') && f.querySelector('[name=_honey]').value) return;
+    var ctrl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
+    function fail() {
+      clearTimeout(timer);
+      if (btn) { btn.disabled = false; btn.style.opacity = ''; }
+      if (window.gtag) gtag('event', 'formulario_error', { form_id: fid });
+      var subj = data._subject || 'Contacto desde aercapitaladvisors.com', body = lines.join(NL);
+      if (body.length > 1500) body = body.slice(0, 1500) + '...';
+      var mail = 'mailto:contacto@aercapitaladvisors.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+      var d = document.createElement('div'); d.className = 'form-fallback'; d.setAttribute('role', 'alert');
+      d.innerHTML = '<p>' + (en ? 'Our form service did not respond, so your request was not sent. Your details are still here: send them to us by email with one click, or book a call directly.'
+                                 : 'Nuestro servicio de formularios no respondió y su solicitud no se envió. Sus datos siguen aquí: envíenoslos por correo con un clic o agende directamente una llamada.') + '</p>'
+        + '<div class="ff-actions"><a class="btn-fill" href="' + mail + '">' + (en ? 'Send by email' : 'Enviar por correo') + '</a>'
+        + '<a class="btn-outline" href="https://calendar.app.google/6BkVuWTEB5Ec8HrT8" target="_blank" rel="noopener">' + (en ? 'Book a call' : 'Agendar llamada') + '</a></div>'
+        + '<p class="ff-mail">contacto@aercapitaladvisors.com</p>';
+      f.appendChild(d); d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    // 1) Formspree (principal)  2) FormSubmit (respaldo)  3) aviso con correo y agenda
+    var fsData = {}; Object.keys(data).forEach(function (k) { if (k !== '_template' && k !== '_next') fsData[k] = data[k]; });
+    if (data.email) fsData._replyto = data.email;
+    function post(url, body, okTest) {
+      return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+        .then(function (j) { if (!okTest(j)) return Promise.reject('no-ok'); return j; });
+    }
+    function done(via) {
+      clearTimeout(timer);
+      if (window.gtag) gtag('event', 'generate_lead', { form_id: fid, via: via });
+      location.href = data._next || 'gracias.html';
+    }
+    post('https://formspree.io/f/mrpkbqjl', fsData, function (j) { return j && j.ok === true; })
+      .then(function () { done('formspree'); })
+      ['catch'](function () {
+        clearTimeout(timer); ctrl = window.AbortController ? new AbortController() : null; timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
+        return post(act.replace('formsubmit.co/', 'formsubmit.co/ajax/'), data, function (j) { return j && String(j.success) === 'true'; })
+          .then(function () { done('formsubmit'); });
+      })
+      ['catch'](fail);
   });
 </script>
 <script>
