@@ -2980,6 +2980,7 @@
     function done() { sec.classList.remove('locked', 'opening'); gated.removeAttribute('aria-hidden'); var h = (location.hash || '').slice(1); if (h) { var p = document.getElementById(h); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'start' }); } document.querySelectorAll('.tcalc').forEach(function (b) { b._run && b._run(); }); }
     if (anim) { sec.classList.add('opening'); setTimeout(done, 550); } else done();
   }
+  try { if (/[?&]bloquear(=|&|$)/.test(location.search)) localStorage.removeItem(KEY); } catch (e) {}
   var ok = false; try { ok = localStorage.getItem(KEY) === String(H); } catch (e) {}
   if (ok) { open(false); return; }
   var card = document.getElementById('lk-card'), inp = document.getElementById('lk-code');
