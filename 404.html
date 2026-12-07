@@ -2285,6 +2285,22 @@
   @media (max-width: 640px) { .tool-cta { flex-wrap: wrap; gap: 14px; } .tc-go { width: 100%; justify-content: center; } .tc-art { width: 54px; height: 54px; } }
   @media (prefers-reduced-motion: reduce) { .tc-bars rect, .tc-ic::before { animation: none !important; } }
 
+  .hero { position: relative; isolation: isolate; grid-template-columns: minmax(0, 1fr) !important; }
+  .hero-right { display: none !important; }
+  .hero-left { z-index: 2; max-width: 760px; padding-left: 6% !important; }
+  .hero-left::after { display: none !important; }
+  .hero-left .hero-sub { color: var(--ink-mid); }
+  #hero-topo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; opacity: 0; transition: opacity 1.4s ease;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 28%, rgba(0,0,0,0.12) 38%, rgba(0,0,0,0.42) 48%, rgba(0,0,0,0.78) 58%, #000 68%);
+            mask-image: linear-gradient(90deg, transparent 0%, transparent 28%, rgba(0,0,0,0.12) 38%, rgba(0,0,0,0.42) 48%, rgba(0,0,0,0.78) 58%, #000 68%); }
+  #hero-topo.on { opacity: 1; }
+  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(180deg, transparent, var(--bg)); z-index: 1; pointer-events: none; }
+  @media (max-width: 900px) {
+    #hero-topo { -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.18) 45%, #000 92%); mask-image: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.18) 45%, #000 92%); }
+    .hero { min-height: auto; padding-bottom: 180px; }
+    .hero::after { height: 60px; }
+  }
+
   /* ── tools page ── */
   .tools-sec { padding-top: 70px; }
   .tpicker { display: grid; grid-template-columns: 2.4fr 1fr 1fr; gap: 22px; margin-bottom: 40px; }
@@ -2357,6 +2373,39 @@
   .pb i { height: 100%; transition: width .5s ease; } .pb .f { background: #6d93b9; } .pb .s { background: #9fb6cf; } .pb .a { background: #f5f4f1; }
   @media (max-width: 1100px) { .tpicker { grid-template-columns: 1fr; } }
   @media (max-width: 700px) { .tp-g:first-child .tp-list { grid-template-columns: 1fr; } .ccc-r { grid-template-columns: 1fr; gap: 4px; } .ccc-sc { margin-left: 0; } .pb-r { grid-template-columns: 1fr; gap: 4px; } .pb-r b { text-align: left; } .sens { grid-template-columns: 70px repeat(5, minmax(0, 1fr)); font-size: 0.64rem; } }
+
+  /* ── tools access gate ── */
+  .tools-sec { position: relative; }
+  .tools-sec.locked .t-gated { filter: blur(7px) saturate(.8); opacity: .55; pointer-events: none; user-select: none; max-height: 980px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
+  .t-lock { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; padding: 90px 6% 40px; z-index: 5; }
+  .tools-sec:not(.locked) .t-lock { display: none; }
+  .lk-card { width: 100%; max-width: 540px; background: #0d1f33; color: #f5f4f1; padding: 46px 44px 34px; text-align: center; box-shadow: 0 40px 80px rgba(13,31,51,0.35); position: relative; overflow: hidden; }
+  .lk-card::before { content: ''; position: absolute; right: -120px; top: -120px; width: 300px; height: 300px; border-radius: 50%; border: 1px solid rgba(159,182,207,0.14); box-shadow: 0 0 0 40px rgba(159,182,207,0.035), 0 0 0 80px rgba(159,182,207,0.025); }
+  .lk-ic { width: 70px; height: 70px; margin: 0 auto 22px; border-radius: 50%; display: grid; place-items: center; background: rgba(201,214,228,0.12); color: #c9d6e4; position: relative; }
+  .lk-ic::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid rgba(143,211,166,.6); animation: tcp 2.4s ease-out infinite; }
+  .lk-card h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 700; letter-spacing: -0.03em; color: #fff; position: relative; }
+  .lk-card > p { margin: 14px auto 28px; color: #c9d6e4; line-height: 1.7; max-width: 430px; position: relative; }
+  .lk-form { display: grid; grid-template-columns: 1fr 48px auto; gap: 0; position: relative; }
+  .lk-form input { border: 1px solid rgba(201,214,228,0.35); border-right: 0; background: rgba(255,255,255,0.06); color: #fff; padding: 15px 18px; font-family: 'Montserrat', sans-serif; font-size: 1rem; letter-spacing: 0.08em; outline: none; min-width: 0; }
+  .lk-form input:focus { border-color: #9fb6cf; background: rgba(255,255,255,0.1); }
+  .lk-form input::placeholder { color: #8ea3bb; letter-spacing: 0.02em; }
+  .lk-eye { border: 1px solid rgba(201,214,228,0.35); border-left: 0; background: rgba(255,255,255,0.06); color: #9fb6cf; cursor: pointer; display: grid; place-items: center; }
+  .lk-eye .ico { width: 18px; height: 18px; }
+  .lk-form .btn-fill { background: #f5f4f1; color: #0d1f33; border-color: #f5f4f1; padding-left: 22px; padding-right: 22px; }
+  .lk-err { margin-top: 12px; font-size: 0.86rem; color: #e07a5f; min-height: 1.3em; visibility: hidden; position: relative; }
+  .lk-card.bad .lk-err { visibility: visible; }
+  .lk-card.bad .lk-form { animation: lkshake .42s ease; }
+  @keyframes lkshake { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+  .lk-tools { display: flex; justify-content: center; gap: 10px; margin: 16px 0 22px; position: relative; }
+  .lk-tools .ib { width: 38px; height: 38px; background: rgba(201,214,228,0.10); color: #9fb6cf; }
+  .lk-tools .ib .ico { width: 18px; height: 18px; }
+  .lk-req { position: relative; font-family: 'Montserrat', sans-serif; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #9fb6cf; text-decoration: none; }
+  .lk-req:hover { color: #fff; }
+  .tools-sec.opening .t-lock { animation: lkout .6s ease forwards; }
+  .tools-sec.opening .t-gated { transition: filter .7s ease, opacity .7s ease; }
+  @keyframes lkout { to { opacity: 0; transform: translateY(-14px) scale(.98); } }
+  .t-unlocked-note { display: none; }
+  @media (max-width: 640px) { .lk-card { padding: 36px 22px 28px; } .lk-form { grid-template-columns: 1fr 48px; } .lk-form .btn-fill { grid-column: 1 / -1; margin-top: 10px; } .t-lock { padding-top: 40px; } }
 </style>
 </head>
 <body>
