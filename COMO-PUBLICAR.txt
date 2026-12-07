@@ -151,3 +151,10 @@ Todas las demás páginas cambiaron (menú, pie de página), así que suba todos
 Activos digitales: el sitio presenta el servicio como consultoría (no compra, vende, custodia ni
 transfiere activos). Antes de promoverlo, revise con su abogado el alcance frente a la Ley Fintech,
 las disposiciones de Banxico y la LFPIORPI (actividades vulnerables con activos virtuales).
+
+11. CAMBIOS DE DICIEMBRE 2026: RISK MANAGEMENT, STABLECOINS, NOSOTROS Y VIDEO
+   - Páginas nuevas: servicio-risk-management.html, servicio-stablecoins-tesoreria.html,
+     servicio-riesgo-portafolios-digitales.html.
+   - Carpeta nueva: video/ (dos videos de ~10 MB y dos imágenes de portada). Súbala completa.
+   - El menú de servicios cambió en todas las páginas: suba todos los .html y sitemap.xml.
+   - Revisión legal sugerida: páginas de risk management (derivados) y de activos digitales.
