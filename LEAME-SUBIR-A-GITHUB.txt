@@ -1,0 +1,9 @@
+AER ADVISORS · PÁGINAS WEB v7 (incluye "Aer en los medios")
+
+1. En GitHub, abra el repositorio aercapitaladvisors.
+2. Add file → Upload files.
+3. Arrastre TODOS los archivos de esta carpeta (los .html, sitemap.xml y og-aer-advisors.jpg).
+   GitHub reemplaza los existentes y agrega la página nueva medios.html.
+4. Commit changes. En 1-2 minutos el sitio se actualiza.
+
+Los videos no cambian: no es necesario volver a subirlos.
