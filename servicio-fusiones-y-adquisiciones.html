@@ -2531,6 +2531,270 @@
   @media (max-width: 900px) { .aq-grid { grid-template-columns: minmax(0,1fr); } .aer-quant .icards.two { grid-template-columns: minmax(0,1fr) !important; } }
   @media (prefers-reduced-motion: reduce) { .aq-d { opacity: .55; } .aq-fr { stroke-dashoffset: 0; } .aq-halo, .aq-opt, .aq-lab { opacity: 1; } }
 
+  /* ══ TEMA AER v2 · homologación completa ══ */
+  /* tipografía: Montserrat solo en títulos y cifras; todo lo demás en DM Sans */
+  body *:not(h1):not(h2):not(h3):not(h1 *):not(h2 *):not(h3 *) { font-family: 'DM Sans', sans-serif !important; }
+  h1, h2, h3, h1 *, h2 *, h3 *, .nx-num, .nx-num *, .kpi b, .c-val, .step .dot, .at-n, .f-title, .f-title *, .iv-stat .n, .iv-stat .n *, .ad-n b, .fl-d, .ch-name b, .tc-txt b, .when-box h4 { font-family: 'Montserrat', sans-serif !important; }
+  h1, h2, h3 { letter-spacing: -0.03em; }
+  body { -webkit-font-smoothing: antialiased; }
+  p { font-weight: 400; }
+
+  /* navegación */
+  nav .nav-links > li > a { font-size: 15px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; color: #3f566f !important; }
+  nav .nav-links > li > a:hover, nav .nav-links > li > a.active { color: #0d1f33 !important; }
+  nav .nav-links > li > a::after { background: #2f8a68 !important; height: 2px !important; border-radius: 2px; }
+  nav { background: rgba(247,246,243,0.82) !important; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .subnav-inner { border-radius: 22px !important; overflow: hidden; box-shadow: 0 30px 60px rgba(13,31,51,0.16) !important; }
+  .sn-links a, .sn-pg a, .sn-pg b a { text-transform: none !important; letter-spacing: 0 !important; }
+  .footer-nav a { font-size: 14px !important; letter-spacing: 0 !important; text-transform: none !important; font-weight: 600 !important; }
+  .footer-copy span { letter-spacing: 0 !important; font-size: 12.5px !important; line-height: 1.6 !important; }
+  footer { background: #f2f1ec !important; border-top: 1px solid rgba(13,31,51,0.08); }
+
+  /* selector de idioma: interruptor deslizante */
+  .lang-switch { position: relative; display: inline-grid !important; grid-template-columns: 1fr 1fr; align-items: center; padding: 4px; border-radius: 40px; background: rgba(13,31,51,0.06) !important; border: 1px solid rgba(13,31,51,0.08) !important; gap: 0 !important; }
+  .lang-switch::before { content: ''; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 40px; background: #0d1f33; box-shadow: 0 6px 16px rgba(13,31,51,0.25); transition: transform .45s cubic-bezier(.5,1.5,.45,1); }
+  .lang-switch:has(#label-en.active)::before { transform: translateX(100%); }
+  .lang-switch .lang-divider, .lang-switch .lang-flag { display: none !important; }
+  .lang-btn { position: relative; z-index: 1; background: transparent !important; border-radius: 40px; padding: 7px 14px !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: .06em !important; color: #3f566f !important; transition: color .3s !important; min-width: 46px; }
+  .lang-btn.active { color: #fff !important; background: transparent !important; }
+
+  /* bloques y encabezados de sección */
+  .block, .terms-band { padding: clamp(72px, 9vw, 120px) 6% !important; }
+  .block-head { margin-bottom: 52px !important; }
+  .block-head h2 { font-size: clamp(2rem, 3.4vw, 3rem) !important; letter-spacing: -0.035em !important; line-height: 1.08 !important; }
+  .block-head p { font-size: 1.05rem !important; line-height: 1.75 !important; color: #3f566f !important; }
+  .page-hero h1 { font-size: clamp(2.4rem, 5vw, 4.2rem) !important; letter-spacing: -0.04em !important; }
+  .icard .go, .br-c .more, .f-more, .pc-more, a.lnk, .core-u small + span { text-transform: none !important; letter-spacing: 0 !important; font-size: 14px !important; font-weight: 700 !important; color: #2f8a68 !important; }
+  .flabel, .c-lbl span, .g-h, .pc-meta, .f-tag, .kpi small, .calc-label, .contact-card-label, .a-meta { letter-spacing: .12em !important; font-size: 11.5px !important; font-weight: 700 !important; }
+  .simple .s-say p { font-size: clamp(1.3rem, 2vw, 1.65rem) !important; font-weight: 600 !important; letter-spacing: -0.015em; line-height: 1.4 !important; }
+  .when-box { background: linear-gradient(150deg, #0d1f33 0%, #12304a 100%) !important; box-shadow: 0 24px 50px rgba(13,31,51,0.18); position: relative; }
+  .when-box::after { content: ''; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(143,211,166,0.25), transparent 70%); }
+
+  /* tarjetas */
+  .icard, .tile, .sector, .pr-tile, .about-ext-block, .practice, .ba-c, .core-u, .post-card { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s !important; }
+  .icard:hover, .tile:hover, .pr-tile:hover, .practice:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(13,31,51,0.10) !important; }
+  .ba-c { border-radius: 22px !important; overflow: hidden; }
+  .sector { overflow: hidden; }
+  .about-ext-block { border-radius: 0 !important; }
+
+  /* aparición al hacer scroll */
+  .aer-rv { opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); transition-delay: var(--rd, 0s); }
+  .aer-rv.in { opacity: 1; transform: none; }
+
+  /* lo que cubrimos (antes: línea de pasos) */
+  .aer-cover-h { display: inline-flex; align-items: center; gap: 10px; margin: 8px 0 20px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #2f8a68; }
+  .aer-cover-h::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #2f8a68; box-shadow: 0 0 0 5px rgba(143,211,166,0.25); }
+  .aer-cover { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .aer-cover.few { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .aer-tile { position: relative; overflow: hidden; background: #fff; border: 1px solid rgba(13,31,51,0.08); border-radius: 22px; padding: 24px 24px 26px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 10px 28px rgba(13,31,51,0.04); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s; }
+  .block.white .aer-tile { background: #f7f6f3; }
+  .aer-tile:hover { transform: translateY(-5px); border-color: rgba(47,138,104,0.4); box-shadow: 0 22px 44px rgba(13,31,51,0.10); }
+  .aer-tile::before { content: ''; position: absolute; inset: 0; background: radial-gradient(300px circle at 100% 0%, rgba(143,211,166,0.16), transparent 60%); pointer-events: none; }
+  .aer-tile::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: linear-gradient(90deg, #2f8a68, #8fd3a6); transition: width 1.1s cubic-bezier(.2,.8,.2,1) calc(var(--d, 0s) + .3s); }
+  .aer-tile.in::after { width: 100%; }
+  .at-top { display: flex; align-items: center; justify-content: space-between; }
+  .at-ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: rgba(143,211,166,0.2); color: #2f8a68; }
+  .at-ic .ico { width: 24px; height: 24px; }
+  .at-n { font-size: 13px; font-weight: 700; letter-spacing: .08em; color: #9fb6cf; }
+  .aer-tile h3 { font-size: 1.08rem !important; font-weight: 700 !important; margin: 0 !important; color: #0d1f33; }
+  .aer-tile p { font-size: .98rem !important; line-height: 1.6 !important; color: #3f566f !important; margin: 0 !important; }
+  .aer-tile h3 + p { font-size: .94rem !important; }
+  @media (max-width: 1000px) { .aer-cover { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .aer-cover, .aer-cover.few { grid-template-columns: minmax(0, 1fr); } }
+
+  /* cómo nos adaptamos */
+  .aer-adapt { background: #fff !important; }
+  .ad-who { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: -18px 0 34px; }
+  .ad-who small { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #6b819a; margin-right: 6px; }
+  .ad-who span { padding: 8px 16px; border-radius: 30px; background: #f2f1ec; border: 1px solid rgba(13,31,51,0.08); font-size: 14px; font-weight: 600; color: #0d1f33; }
+  .ad-wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: stretch; }
+  .ad-track { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .ad-line { display: none; }
+  .ad-n { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; text-align: left; padding: 22px; border-radius: 22px; border: 1px solid rgba(13,31,51,0.08); background: #f7f6f3; cursor: pointer; color: #0d1f33; font-size: 17px; font-weight: 700; transition: background .35s, color .35s, border-color .35s, transform .35s; }
+  .ad-n:hover { transform: translateY(-3px); border-color: rgba(47,138,104,0.4); }
+  .ad-n b { font-size: 13px; color: #9fb6cf; letter-spacing: .08em; }
+  .ad-dot { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(143,211,166,0.2); color: #2f8a68; transition: background .35s, color .35s; }
+  .ad-dot .ico { width: 22px; height: 22px; }
+  .ad-n::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: #8fd3a6; }
+  .ad-n.on { background: #0d1f33; color: #fff; border-color: #0d1f33; }
+  .ad-n.on .ad-dot { background: rgba(143,211,166,0.16); color: #8fd3a6; }
+  .ad-n.on::after { animation: adbar 5s linear forwards; }
+  .ad-wrap.paused .ad-n.on::after { animation: none; width: 100%; }
+  @keyframes adbar { from { width: 0; } to { width: 100%; } }
+  .ad-panels { position: relative; border-radius: 26px; background: linear-gradient(150deg, #eef6f1, #f7f6f3); border: 1px solid rgba(47,138,104,0.2); padding: 34px; min-height: 260px; overflow: hidden; }
+  .ad-panels::before { content: ''; position: absolute; right: -80px; bottom: -80px; width: 260px; height: 260px; border-radius: 50%; border: 1px solid rgba(47,138,104,0.18); box-shadow: 0 0 0 40px rgba(143,211,166,0.06), 0 0 0 80px rgba(143,211,166,0.04); }
+  .ad-p { position: absolute; inset: 34px; opacity: 0; transform: translateY(16px); transition: opacity .5s, transform .5s; pointer-events: none; }
+  .ad-p.on { position: relative; inset: auto; opacity: 1; transform: none; pointer-events: auto; }
+  .ad-p h3 { font-size: 1.7rem !important; font-weight: 700 !important; color: #0d1f33; margin: 0 0 12px !important; }
+  .ad-p p { font-size: 1.08rem !important; line-height: 1.7 !important; color: #3f566f !important; max-width: 460px; }
+  .ad-ch { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .ad-ch span { padding: 8px 16px; border-radius: 30px; background: #fff; border: 1px solid rgba(47,138,104,0.3); font-size: 14px; font-weight: 600; color: #2f8a68; }
+  @media (max-width: 900px) { .ad-wrap { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) { .ad-track { grid-template-columns: minmax(0, 1fr); } }
+
+  /* cinta en movimiento */
+  .aer-mq { overflow: hidden; background: #fff; border-top: 1px solid rgba(13,31,51,0.08); border-bottom: 1px solid rgba(13,31,51,0.08); padding: 22px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .mq-t { display: flex; width: max-content; animation: aermq 60s linear infinite; }
+  .mq-i { display: inline-flex; align-items: center; gap: 18px; padding-right: 46px; white-space: nowrap; font-family: 'Montserrat', sans-serif !important; font-size: clamp(18px, 1.8vw, 24px); font-weight: 600; letter-spacing: -0.01em; color: #0d1f33; }
+  .mq-i span { font-family: 'Montserrat', sans-serif !important; }
+  .mq-i:nth-child(even) span { font-weight: 300; font-style: italic; color: #2f8a68; }
+  .mq-i i { width: 9px; height: 9px; border-radius: 50%; background: #8fd3a6; box-shadow: 0 0 0 5px rgba(143,211,166,0.22); }
+  @keyframes aermq { to { transform: translateX(-50%); } }
+
+  /* botones a herramientas: tarjeta navy con ondas en movimiento */
+  .tool-cta { background: linear-gradient(120deg, #0d1f33 0%, #143551 100%) !important; border: 1px solid rgba(143,211,166,0.28) !important; color: #f5f4f1 !important; border-radius: 22px !important; box-shadow: 0 18px 40px rgba(13,31,51,0.22) !important; isolation: isolate; }
+  .tool-cta:hover { border-color: rgba(143,211,166,0.7) !important; box-shadow: 0 24px 50px rgba(13,31,51,0.3), 0 0 0 4px rgba(143,211,166,0.14) !important; }
+  .tool-cta > *:not(.tc-wv) { position: relative; z-index: 1; }
+  .tc-wv { position: absolute; inset: 0; z-index: 0; opacity: .9; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%, #000 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 45%, #000 100%); }
+  .tc-wv svg { width: 200%; height: 100%; display: block; }
+  .tc-wv path { fill: none; stroke: #8fd3a6; stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+  .tc-wv g { animation: tcwave 7s linear infinite; }
+  .tool-cta:hover .tc-wv g { animation-duration: 3s; }
+  @keyframes tcwave { to { transform: translateX(-600px); } }
+  .tool-cta b { color: #fff !important; }
+  .tool-cta .tc-txt > span { color: #c9d6e4 !important; }
+  .tool-cta .tc-art { background: rgba(143,211,166,0.14) !important; border-radius: 14px !important; }
+  .tool-cta .tc-bars rect { fill: #8fd3a6 !important; }
+  .tool-cta .tc-bars rect:nth-child(4) { fill: #f5f4f1 !important; }
+  .tool-cta .tc-ic { box-shadow: 0 0 0 3px #0d1f33 !important; }
+  .tool-cta .tc-go { background: #8fd3a6 !important; color: #0d1f33 !important; }
+  .tool-cta::after { background: linear-gradient(100deg, transparent, rgba(143,211,166,0.25), transparent) !important; }
+
+  /* Nosotros: ondas en lugar de la imagen */
+  .aer-ab-waves { position: relative; overflow: hidden; min-height: 460px; background: radial-gradient(120% 90% at 30% 20%, #ffffff 0%, #eef2ee 60%, #e7eee9 100%) !important; }
+  .aer-ab-waves canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* calculadoras */
+  .tpicker { gap: 18px !important; }
+  .tp-h { font-size: 15px !important; border-bottom: 0 !important; }
+  .tp { border-radius: 18px !important; border: 1px solid rgba(13,31,51,0.08) !important; background: #fff !important; padding: 16px !important; }
+  .tp:hover { border-color: rgba(47,138,104,0.45) !important; }
+  .tp[aria-pressed="true"] { background: linear-gradient(135deg, #0d1f33, #17405f) !important; border-color: rgba(143,211,166,0.5) !important; box-shadow: 0 16px 34px rgba(13,31,51,0.25), 0 0 0 3px rgba(143,211,166,0.18) !important; }
+  .tp[aria-pressed="true"] .ib { background: rgba(143,211,166,0.18) !important; color: #8fd3a6 !important; }
+  .tp b { font-size: 15px !important; }
+  .t-head .ib { background: linear-gradient(135deg, #0d1f33, #17405f) !important; color: #8fd3a6 !important; border-radius: 16px !important; }
+  .t-head h2 { font-size: clamp(1.7rem, 2.6vw, 2.3rem) !important; }
+  .calc { border-radius: 30px !important; overflow: hidden; border: 1px solid rgba(13,31,51,0.08) !important; box-shadow: 0 40px 80px rgba(13,31,51,0.14) !important; }
+  .calc-in { background: #fff !important; }
+  .calc-out { background: linear-gradient(160deg, #0d1f33 0%, #10283f 60%, #133352 100%) !important; }
+  .calc-out > canvas.aer-waves { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; pointer-events: none; z-index: 0; }
+  .calc-out > *:not(canvas) { position: relative; z-index: 1; }
+  .calc-out::before { border-color: rgba(143,211,166,0.14) !important; }
+  .kpi { border-radius: 18px !important; background: rgba(255,255,255,0.05) !important; border-color: rgba(159,182,207,0.2) !important; backdrop-filter: blur(6px); }
+  .kpi.main { background: linear-gradient(135deg, #f5f4f1, #e9f5ee) !important; border-color: transparent !important; box-shadow: 0 14px 30px rgba(0,0,0,0.2); }
+  .kpi.main small { color: #2f8a68 !important; }
+  .kpi b { color: #fff; }
+  .kpi.main b { color: #0d1f33; }
+  .c-val { color: #0d1f33 !important; }
+  .c-range { height: 8px !important; background: linear-gradient(90deg, #2f8a68 0%, #8fd3a6 var(--p, 50%), #e6ebe9 var(--p, 50%)) !important; }
+  .c-range::-webkit-slider-thumb { background: #fff !important; border: 6px solid #2f8a68 !important; box-shadow: 0 0 0 6px rgba(143,211,166,0.25), 0 6px 14px rgba(13,31,51,0.25) !important; }
+  .c-range::-moz-range-thumb { background: #fff !important; border: 5px solid #2f8a68 !important; }
+  .c-seg { border-radius: 14px !important; overflow: hidden; }
+  .c-seg button[aria-pressed="true"], .presets button.on { background: #0d1f33 !important; color: #fff !important; }
+  .presets button { border-radius: 30px !important; }
+  .c-switch input:checked + i { background: #2f8a68 !important; }
+  .g-bar { border-radius: 30px; overflow: visible; }
+  .g-bar .z1 { background: linear-gradient(90deg, #2f8a68, #8fd3a6) !important; border-radius: 30px 0 0 30px; }
+  .g-bar .z2 { background: #f6d58e !important; }
+  .g-bar .z3 { background: #f0a59c !important; border-radius: 0 30px 30px 0; }
+  .c-comp .bar, .st-bar, .bar { border-radius: 30px; overflow: hidden; }
+  .c-insight { border-left-color: #8fd3a6 !important; font-family: 'DM Sans', sans-serif !important; font-size: 1.08rem !important; }
+  .calc-out .btn-fill { background: #8fd3a6 !important; color: #0d1f33 !important; border-color: #8fd3a6 !important; }
+  .lk-card { background: linear-gradient(150deg, #0d1f33, #143551) !important; border: 1px solid rgba(143,211,166,0.3) !important; border-radius: 28px !important; box-shadow: 0 40px 80px rgba(13,31,51,0.3) !important; }
+
+  /* redes y stablecoins */
+  .aer-chain { background: #0b1a2b !important; color: #f5f4f1; position: relative; overflow: hidden; }
+  .aer-chain::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 50% at 85% 10%, rgba(143,211,166,0.12), transparent 70%), radial-gradient(50% 40% at 0% 100%, rgba(159,182,207,0.1), transparent 70%); pointer-events: none; }
+  .aer-chain > * { position: relative; }
+  .aer-chain .block-head h2 { color: #fff !important; }
+  .aer-chain .block-head h2 em { color: #8fd3a6 !important; }
+  .aer-chain .block-head p { color: #c9d6e4 !important; }
+  .ch-k { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8fd3a6; margin-bottom: 16px; }
+  .ch-grid { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 22px; }
+  .ch-list { display: grid; gap: 8px; }
+  .ch-n { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 16px; border: 1px solid rgba(159,182,207,0.18); background: rgba(255,255,255,0.03); color: #c9d6e4; font-size: 16px; font-weight: 600; cursor: pointer; text-align: left; transition: background .3s, border-color .3s, color .3s, transform .3s; }
+  .ch-n i { width: 10px; height: 10px; border-radius: 50%; background: #3f566f; transition: background .3s, box-shadow .3s; }
+  .ch-n:hover { transform: translateX(4px); border-color: rgba(143,211,166,0.45); color: #fff; }
+  .ch-n.on { background: rgba(143,211,166,0.12); border-color: #8fd3a6; color: #fff; }
+  .ch-n.on i { background: #8fd3a6; box-shadow: 0 0 0 5px rgba(143,211,166,0.2); }
+  .ch-main { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 26px; border: 1px solid rgba(159,182,207,0.18); background: rgba(255,255,255,0.03); overflow: hidden; min-height: 440px; }
+  .ch-cv { width: 100%; height: 100%; min-height: 440px; display: block; }
+  .ch-info { padding: 30px 30px 26px; border-left: 1px solid rgba(159,182,207,0.15); display: flex; flex-direction: column; gap: 4px; }
+  .ch-name { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .ch-name b { font-size: 30px; font-weight: 700; color: #fff; letter-spacing: -0.03em; }
+  .ch-cctp { font-size: 11px; font-weight: 700; letter-spacing: .12em; padding: 5px 10px; border-radius: 20px; background: rgba(143,211,166,0.16); color: #8fd3a6; border: 1px solid rgba(143,211,166,0.4); }
+  .ch-cctp.off { visibility: hidden; }
+  .ch-r { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; padding: 13px 0; border-top: 1px solid rgba(159,182,207,0.13); align-items: center; }
+  .ch-r > span { font-size: 13px; color: #9fb6cf; }
+  .ch-r b { font-size: 15px; font-weight: 600; color: #f5f4f1; transition: opacity .3s; }
+  .ch-r b .st { display: inline-block; padding: 4px 10px; margin: 0 6px 4px 0; border-radius: 20px; font-size: 12.5px; font-weight: 700; background: rgba(159,182,207,0.15); }
+  .ch-r b .st.usdc { background: rgba(39,117,202,0.25); color: #9cc6f2; }
+  .ch-r b .st.usdt { background: rgba(38,161,123,0.25); color: #8fd3a6; }
+  .ch-r b .cost { display: inline-flex; gap: 4px; vertical-align: middle; margin-right: 10px; }
+  .ch-r b .cost i { width: 16px; height: 8px; border-radius: 4px; background: rgba(159,182,207,0.2); }
+  .ch-r b .cost i.on { background: #8fd3a6; }
+  .ch-flow { margin-top: 40px; }
+  .fl { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .fl-line { position: absolute; left: 10%; right: 10%; top: 26px; height: 2px; background: rgba(159,182,207,0.2); overflow: hidden; }
+  .fl-line i { position: absolute; top: -3px; width: 90px; height: 8px; border-radius: 8px; background: linear-gradient(90deg, transparent, #8fd3a6, transparent); animation: flmove 3.2s linear infinite; }
+  @keyframes flmove { from { left: -90px; } to { left: 100%; } }
+  .fl-s { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+  .fl-d { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #0b1a2b; border: 2px solid #8fd3a6; color: #8fd3a6; font-size: 18px; font-weight: 700; box-shadow: 0 0 0 6px rgba(143,211,166,0.08); }
+  .fl-s:nth-child(4) .fl-d { background: #8fd3a6; color: #0b1a2b; }
+  .fl-s b { font-size: 15px; font-weight: 700; color: #fff; }
+  .fl-s small { font-size: 13px; color: #9fb6cf; }
+  .ch-tech { margin-top: 40px; }
+  .ch-tl { display: flex; flex-wrap: wrap; gap: 10px; }
+  .ch-tl > span { display: inline-flex; align-items: center; gap: 10px; padding: 11px 16px; border-radius: 30px; border: 1px solid rgba(159,182,207,0.2); background: rgba(255,255,255,0.04); font-size: 14px; color: #e6ecf2; transition: border-color .3s, background .3s; }
+  .ch-tl > span:hover { border-color: #8fd3a6; background: rgba(143,211,166,0.08); }
+  .ch-tl .ico { width: 18px; height: 18px; color: #8fd3a6; }
+  .ch-note { margin-top: 26px !important; font-size: 13px !important; color: #9fb6cf !important; }
+  @media (max-width: 1000px) { .ch-grid { grid-template-columns: minmax(0, 1fr); } .ch-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ch-main { grid-template-columns: minmax(0, 1fr); } .ch-cv { min-height: 300px; } .ch-info { border-left: 0; border-top: 1px solid rgba(159,182,207,0.15); } }
+  @media (max-width: 640px) { .ch-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fl { grid-template-columns: minmax(0, 1fr); gap: 18px; } .fl-line { display: none; } .fl-s { flex-direction: row; text-align: left; } .ch-r { grid-template-columns: 110px minmax(0, 1fr); } }
+
+  @media (prefers-reduced-motion: reduce) { .aer-rv { opacity: 1; transform: none; } .mq-t, .tc-wv g, .fl-line i, .ad-n.on::after { animation: none !important; } }
+
+  /* Nosotros */
+  .principles { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px !important; padding: 44px 6% !important; background: #fff !important; border: 0 !important; }
+  .principles > div { display: grid !important; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-content: start; padding: 24px !important; border: 1px solid rgba(13,31,51,0.08) !important; border-radius: 22px; background: #f7f6f3 !important; }
+  .principles > div > svg { grid-row: span 2; width: 46px !important; height: 46px !important; padding: 11px; border-radius: 14px; background: rgba(143,211,166,0.2); color: #2f8a68 !important; stroke: #2f8a68; }
+  .principles b { font-size: 16px !important; color: #0d1f33 !important; }
+  .principles span { font-size: 14.5px !important; line-height: 1.55 !important; color: #3f566f !important; }
+  .about-content p { color: #3f566f !important; font-size: 1.02rem !important; }
+  .about-ext-grid { gap: 16px !important; background: none !important; border: 0 !important; }
+  .about-ext-block { border-radius: 22px !important; background: #f7f6f3 !important; border: 1px solid rgba(13,31,51,0.08); position: relative; overflow: hidden; }
+  .about-ext-block::before { content: ''; position: absolute; left: 0; top: 0; right: 0; height: 3px; background: linear-gradient(90deg, #2f8a68, #8fd3a6); }
+  .about-ext-text p { font-size: 1rem !important; color: #3f566f !important; line-height: 1.75 !important; }
+  .ld-card { border-radius: 24px !important; background: #f7f6f3 !important; }
+  .ld-photo { border-radius: 18px !important; }
+  .tiles { gap: 16px !important; background: none !important; border: 0 !important; }
+  .tiles .tile { border-radius: 22px !important; border: 1px solid rgba(13,31,51,0.08) !important; background: #fff !important; }
+  .block.white .tiles .tile { background: #f7f6f3 !important; }
+  @media (max-width: 1000px) { .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .principles { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Diagnóstico */
+  .know > div { border-radius: 22px !important; border: 1px solid rgba(13,31,51,0.08) !important; background: #f7f6f3 !important; transition: transform .35s, box-shadow .35s; }
+  .know > div:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(13,31,51,0.10); }
+  .know p { font-size: 1.05rem !important; font-weight: 600 !important; color: #0d1f33 !important; }
+  .gantt { border-radius: 18px !important; overflow: hidden; gap: 4px; background: transparent !important; }
+  .gantt > div { border-radius: 12px; }
+  .gantt .g1 { background: #dff1e6 !important; color: #0d1f33 !important; }
+  .gantt .g2 { background: #8fd3a6 !important; color: #0d1f33 !important; }
+  .gantt .g3 { background: #2f8a68 !important; color: #fff !important; }
+  .gantt .g4 { background: #0d1f33 !important; color: #fff !important; }
+  .g-phases div:nth-child(1) { border-color: #dff1e6 !important; } .g-phases div:nth-child(2) { border-color: #8fd3a6 !important; }
+  .g-phases div:nth-child(3) { border-color: #2f8a68 !important; } .g-phases div:nth-child(4) { border-color: #0d1f33 !important; }
+  .g-phases div { border-top-width: 4px !important; border-radius: 2px; }
+  /* tablas de rutas, perfiles y explorador de servicios */
+  .rt, .ex-panel, .ex-tab, .uni-tab, .prof-btns button, .prof-info, .cust-n, .cust-note, .iv-card, .iv-stat, .dig-links > a, .core-u, .core-chart-card { border-radius: 20px !important; }
+  .ex-tab[aria-selected="true"], .uni-tab[aria-selected="true"], .prof-btns button[aria-pressed="true"] { background: linear-gradient(135deg, #0d1f33, #17405f) !important; }
+  .chips span, .rt-tags span { border-radius: 30px !important; }
+  .lk-form input { border-radius: 30px 0 0 30px !important; }
+  .lk-eye { border-radius: 0 30px 30px 0 !important; }
+  .g-leg i, .st-leg i, .c-leg i { border-radius: 50%; }
+  .c-leg i.band { border-radius: 4px; }
+
 </style>
 </head>
 <body>
@@ -2576,7 +2840,7 @@
       <a class="btn-fill" href="contacto.html?servicio=ma" data-es="Conversar sobre este servicio" data-en="Discuss this service">Conversar sobre este servicio</a>
       <a class="btn-outline" href="https://calendar.app.google/6BkVuWTEB5Ec8HrT8" target="_blank" rel="noopener" data-es="Agendar una reunión" data-en="Book a meeting">Agendar una reunión</a>
     </div>
-<a class="tool-cta hero" href="herramientas.html#valuacion"><span class="tc-art"><span class="tc-ic"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l-1 6 4 12 4-12-1-6"/></svg></span><svg class="tc-bars" viewBox="0 0 40 32" aria-hidden="true"><rect x="2" y="16" width="6" height="14" rx="1"/><rect x="12" y="10" width="6" height="20" rx="1"/><rect x="22" y="18" width="6" height="12" rx="1"/><rect x="32" y="6" width="6" height="24" rx="1"/></svg></span><span class="tc-txt"><b data-es="¿Cuánto podría valer su empresa?" data-en="What could your company be worth?">¿Cuánto podría valer su empresa?</b><span data-es="Calcúlelo con sus cifras en la herramienta «Valuación por múltiplos»" data-en="Work it out with your numbers in the “Valuation by multiples” tool">Calcúlelo con sus cifras en la herramienta «Valuación por múltiplos»</span></span><span class="tc-go"><span data-es="Probar" data-en="Try it">Probar</span><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>  </div>
+<a class="tool-cta hero" href="herramientas.html#valuacion"><span class="tc-wv" aria-hidden="true"><svg viewBox="0 0 1200 200" preserveAspectRatio="none"><g><path d="M0,70.0 L0,70.0 L40,75.7 L80,80.4 L120,83.3 L160,83.9 L200,82.1 L240,78.2 L280,72.9 L320,67.1 L360,61.8 L400,57.9 L440,56.1 L480,56.7 L520,59.6 L560,64.3 L600,70.0 L640,75.7 L680,80.4 L720,83.3 L760,83.9 L800,82.1 L840,78.2 L880,72.9 L920,67.1 L960,61.8 L1000,57.9 L1040,56.1 L1080,56.7 L1120,59.6 L1160,64.3 L1200,70.0 L1240,75.7 L1280,80.4 L1320,83.3 L1360,83.9 L1400,82.1 L1440,78.2 L1480,72.9 L1520,67.1 L1560,61.8 L1600,57.9 L1640,56.1 L1680,56.7 L1720,59.6 L1760,64.3 L1800,70.0 L1840,75.7 L1880,80.4 L1920,83.3 L1960,83.9 L2000,82.1 L2040,78.2 L2080,72.9 L2120,67.1 L2160,61.8 L2200,57.9 L2240,56.1 L2280,56.7 L2320,59.6 L2360,64.3 L2400,70.0" style="opacity:0.25"/><path d="M0,85.9 L0,85.9 L40,91.0 L80,93.7 L120,93.5 L160,90.5 L200,85.1 L240,78.3 L280,71.3 L320,65.3 L360,61.3 L400,60.0 L440,61.7 L480,66.0 L520,72.2 L560,79.2 L600,85.9 L640,91.0 L680,93.7 L720,93.5 L760,90.5 L800,85.1 L840,78.3 L880,71.3 L920,65.3 L960,61.3 L1000,60.0 L1040,61.7 L1080,66.0 L1120,72.2 L1160,79.2 L1200,85.9 L1240,91.0 L1280,93.7 L1320,93.5 L1360,90.5 L1400,85.1 L1440,78.3 L1480,71.3 L1520,65.3 L1560,61.3 L1600,60.0 L1640,61.7 L1680,66.0 L1720,72.2 L1760,79.2 L1800,85.9 L1840,91.0 L1880,93.7 L1920,93.5 L1960,90.5 L2000,85.1 L2040,78.3 L2080,71.3 L2120,65.3 L2160,61.3 L2200,60.0 L2240,61.7 L2280,66.0 L2320,72.2 L2360,79.2 L2400,85.9" style="opacity:0.35"/><path d="M0,101.8 L0,101.8 L40,104.0 L80,102.7 L120,98.1 L160,91.2 L200,82.9 L240,74.9 L280,68.5 L320,64.7 L360,64.2 L400,67.2 L440,73.1 L480,80.9 L520,89.2 L560,96.6 L600,101.8 L640,104.0 L680,102.7 L720,98.1 L760,91.2 L800,82.9 L840,74.9 L880,68.5 L920,64.7 L960,64.2 L1000,67.2 L1040,73.1 L1080,80.9 L1120,89.2 L1160,96.6 L1200,101.8 L1240,104.0 L1280,102.7 L1320,98.1 L1360,91.2 L1400,82.9 L1440,74.9 L1480,68.5 L1520,64.7 L1560,64.2 L1600,67.2 L1640,73.1 L1680,80.9 L1720,89.2 L1760,96.6 L1800,101.8 L1840,104.0 L1880,102.7 L1920,98.1 L1960,91.2 L2000,82.9 L2040,74.9 L2080,68.5 L2120,64.7 L2160,64.2 L2200,67.2 L2240,73.1 L2280,80.9 L2320,89.2 L2360,96.6 L2400,101.8" style="opacity:0.45"/><path d="M0,113.9 L0,113.9 L40,111.2 L80,105.0 L120,96.4 L160,86.8 L200,78.0 L240,71.4 L280,68.2 L320,69.0 L360,73.5 L400,81.1 L440,90.4 L480,99.8 L520,107.7 L560,112.7 L600,113.9 L640,111.2 L680,105.0 L720,96.4 L760,86.8 L800,78.0 L840,71.4 L880,68.2 L920,69.0 L960,73.5 L1000,81.1 L1040,90.4 L1080,99.8 L1120,107.7 L1160,112.7 L1200,113.9 L1240,111.2 L1280,105.0 L1320,96.4 L1360,86.8 L1400,78.0 L1440,71.4 L1480,68.2 L1520,69.0 L1560,73.5 L1600,81.1 L1640,90.4 L1680,99.8 L1720,107.7 L1760,112.7 L1800,113.9 L1840,111.2 L1880,105.0 L1920,96.4 L1960,86.8 L2000,78.0 L2040,71.4 L2080,68.2 L2120,69.0 L2160,73.5 L2200,81.1 L2240,90.4 L2280,99.8 L2320,107.7 L2360,112.7 L2400,113.9" style="opacity:0.55"/><path d="M0,119.0 L0,119.0 L40,111.0 L80,100.7 L120,89.9 L160,80.6 L200,74.2 L240,72.0 L280,74.3 L320,80.6 L360,90.0 L400,100.7 L440,111.0 L480,119.0 L520,123.4 L560,123.4 L600,119.0 L640,111.0 L680,100.7 L720,89.9 L760,80.6 L800,74.2 L840,72.0 L880,74.3 L920,80.6 L960,90.0 L1000,100.7 L1040,111.0 L1080,119.0 L1120,123.4 L1160,123.4 L1200,119.0 L1240,111.0 L1280,100.7 L1320,89.9 L1360,80.6 L1400,74.2 L1440,72.0 L1480,74.3 L1520,80.6 L1560,90.0 L1600,100.7 L1640,111.0 L1680,119.0 L1720,123.4 L1760,123.4 L1800,119.0 L1840,111.0 L1880,100.7 L1920,89.9 L1960,80.6 L2000,74.2 L2040,72.0 L2080,74.3 L2120,80.6 L2160,90.0 L2200,100.7 L2240,111.0 L2280,119.0 L2320,123.4 L2360,123.4 L2400,119.0" style="opacity:0.65"/><path d="M0,116.1 L0,116.1 L40,104.2 L80,92.5 L120,82.9 L160,77.2 L200,76.3 L240,80.3 L280,88.6 L320,99.7 L360,111.8 L400,122.7 L440,130.5 L480,133.9 L520,132.3 L560,126.0 L600,116.1 L640,104.2 L680,92.5 L720,82.9 L760,77.2 L800,76.3 L840,80.3 L880,88.6 L920,99.7 L960,111.8 L1000,122.7 L1040,130.5 L1080,133.9 L1120,132.3 L1160,126.0 L1200,116.1 L1240,104.2 L1280,92.5 L1320,82.9 L1360,77.2 L1400,76.3 L1440,80.3 L1480,88.6 L1520,99.7 L1560,111.8 L1600,122.7 L1640,130.5 L1680,133.9 L1720,132.3 L1760,126.0 L1800,116.1 L1840,104.2 L1880,92.5 L1920,82.9 L1960,77.2 L2000,76.3 L2040,80.3 L2080,88.6 L2120,99.7 L2160,111.8 L2200,122.7 L2240,130.5 L2280,133.9 L2320,132.3 L2360,126.0 L2400,116.1" style="opacity:0.75"/><path d="M0,107.0 L0,107.0 L40,94.5 L80,85.1 L120,80.4 L160,81.1 L200,87.2 L240,97.5 L280,110.4 L320,123.5 L360,134.7 L400,141.9 L440,144.0 L480,140.5 L520,132.1 L560,120.2 L600,107.0 L640,94.5 L680,85.1 L720,80.4 L760,81.1 L800,87.2 L840,97.5 L880,110.4 L920,123.5 L960,134.7 L1000,141.9 L1040,144.0 L1080,140.5 L1120,132.1 L1160,120.2 L1200,107.0 L1240,94.5 L1280,85.1 L1320,80.4 L1360,81.1 L1400,87.2 L1440,97.5 L1480,110.4 L1520,123.5 L1560,134.7 L1600,141.9 L1640,144.0 L1680,140.5 L1720,132.1 L1760,120.2 L1800,107.0 L1840,94.5 L1880,85.1 L1920,80.4 L1960,81.1 L2000,87.2 L2040,97.5 L2080,110.4 L2120,123.5 L2160,134.7 L2200,141.9 L2240,144.0 L2280,140.5 L2320,132.1 L2360,120.2 L2400,107.0" style="opacity:0.85"/></g></svg></span><span class="tc-art"><span class="tc-ic"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l-1 6 4 12 4-12-1-6"/></svg></span><svg class="tc-bars" viewBox="0 0 40 32" aria-hidden="true"><rect x="2" y="16" width="6" height="14" rx="1"/><rect x="12" y="10" width="6" height="20" rx="1"/><rect x="22" y="18" width="6" height="12" rx="1"/><rect x="32" y="6" width="6" height="24" rx="1"/></svg></span><span class="tc-txt"><b data-es="¿Cuánto podría valer su empresa?" data-en="What could your company be worth?">¿Cuánto podría valer su empresa?</b><span data-es="Calcúlelo con sus cifras en la herramienta «Valuación por múltiplos»" data-en="Work it out with your numbers in the “Valuation by multiples” tool">Calcúlelo con sus cifras en la herramienta «Valuación por múltiplos»</span></span><span class="tc-go"><span data-es="Probar" data-en="Try it">Probar</span><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>  </div>
 </section>
 
 <section class="block white">
@@ -2591,19 +2855,15 @@
       <h2 data-es="La decisión financiera más importante<br><em>suele tomarse una sola vez.</em>" data-en="The most important financial decision<br><em>is usually made only once.</em>">La decisión financiera más importante<br><em>suele tomarse una sola vez.</em></h2>
     </div>
     <p data-es="Una transacción define el patrimonio de los accionistas y el futuro de la empresa. Llegar sin preparación, con información desordenada, expectativas de valor sin sustento o un proceso improvisado, reduce el precio, alarga los tiempos y aumenta el riesgo de que la operación no se cierre. Ordenamos la empresa, construimos los materiales, coordinamos a los asesores y lo acompañamos en cada etapa de la negociación." data-en="A transaction defines shareholders’ wealth and the company’s future. Arriving unprepared, with disorganized information, unsupported value expectations or an improvised process, lowers the price, lengthens timelines and raises the risk that the deal does not close. We get the company ready, build the materials, coordinate the advisors and stay with you at every stage of the negotiation.">Una transacción define el patrimonio de los accionistas y el futuro de la empresa. Llegar sin preparación, con información desordenada, expectativas de valor sin sustento o un proceso improvisado, reduce el precio, alarga los tiempos y aumenta el riesgo de que la operación no se cierre. Ordenamos la empresa, construimos los materiales, coordinamos a los asesores y lo acompañamos en cada etapa de la negociación.</p>
-  </div><div class="steps-wrap"><div class="steps"><div class="step solo"><div class="dot">1</div><p data-es="Preparación para la transacción: información, normalización de resultados y contingencias" data-en="Transaction readiness: information, normalized results and contingencies">Preparación para la transacción: información, normalización de resultados y contingencias</p></div><div class="step solo"><div class="dot">2</div><p data-es="Valuación, estrategia y rango de negociación" data-en="Valuation, strategy and negotiation range">Valuación, estrategia y rango de negociación</p></div><div class="step solo"><div class="dot">3</div><p data-es="Materiales de la operación: perfil ciego, memorándum y cuarto de datos" data-en="Deal materials: teaser, memorandum and data room">Materiales de la operación: perfil ciego, memorándum y cuarto de datos</p></div><div class="step solo"><div class="dot">4</div><p data-es="Para compradores: evaluación de objetivos, valuación y revisión financiera" data-en="For buyers: target screening, valuation and financial review">Para compradores: evaluación de objetivos, valuación y revisión financiera</p></div><div class="step solo"><div class="dot">5</div><p data-es="Coordinación del proceso con abogados, fiscalistas y auditores" data-en="Process coordination with lawyers, tax advisors and auditors">Coordinación del proceso con abogados, fiscalistas y auditores</p></div><div class="step solo"><div class="dot">6</div><p data-es="Análisis de ofertas, apoyo en la negociación y acompañamiento hasta la firma" data-en="Offer analysis, negotiation support and assistance through signing">Análisis de ofertas, apoyo en la negociación y acompañamiento hasta la firma</p></div></div></div><p class="cap-note" data-es="Aer Advisors actúa como asesor financiero de la empresa. No coloca ni intermedia valores: cuando una operación lo requiere, se coordina con intermediarios autorizados." data-en="Aer Advisors acts as the company’s financial advisor. We do not place or broker securities: when a transaction requires it, we coordinate with authorized intermediaries.">Aer Advisors actúa como asesor financiero de la empresa. No coloca ni intermedia valores: cuando una operación lo requiere, se coordina con intermediarios autorizados.</p></section><section class="block white">  <div class="block-head">
-    <div>
-      <div class="section-tag" data-es="" data-en=""></div>
-      <h2 data-es="Lo que<br><em>recibe.</em>" data-en="What<br><em>you receive.</em>">Lo que<br><em>recibe.</em></h2>
-    </div>
-    <p data-es="Entregables que su equipo puede usar desde el día siguiente, presentados por el socio a cargo." data-en="Deliverables your team can use the next day, presented by the partner in charge.">Entregables que su equipo puede usar desde el día siguiente, presentados por el socio a cargo.</p>
-  </div><div class="icards four"><div class="icard"><span class="ib"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l-1 6 4 12 4-12-1-6"/></svg></span><h3 data-es="Valuación y estrategia" data-en="Valuation and strategy">Valuación y estrategia</h3><p data-es="Rango de valor sustentado y plan de negociación." data-en="A supported value range and negotiation plan.">Rango de valor sustentado y plan de negociación.</p></div><div class="icard"><span class="ib"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span><h3 data-es="Memorándum y cuarto de datos" data-en="Memorandum and data room">Memorándum y cuarto de datos</h3><p data-es="La empresa presentada con rigor y la información lista para revisión." data-en="The company presented with rigor and information ready for review.">La empresa presentada con rigor y la información lista para revisión.</p></div><div class="icard"><span class="ib"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16M7 20h10M4 7h16"/><path d="M6.5 7l-3 6a3 3 0 0 0 6 0zM17.5 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><h3 data-es="Comparativo de ofertas" data-en="Offer comparison">Comparativo de ofertas</h3><p data-es="Precio, estructura, condiciones y riesgos de cada propuesta." data-en="Price, structure, conditions and risks of each proposal.">Precio, estructura, condiciones y riesgos de cada propuesta.</p></div><div class="icard"><span class="ib"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3 data-es="Gestión del proceso" data-en="Process management">Gestión del proceso</h3><p data-es="Calendario, coordinación de asesores y seguimiento hasta la firma." data-en="Timeline, advisor coordination and follow-through to signing.">Calendario, coordinación de asesores y seguimiento hasta la firma.</p></div></div></section><section class="terms-band">  <div class="block-head">
-    <div>
-      <div class="section-tag" data-es="" data-en=""></div>
-      <h2 data-es="El lenguaje de su banco,<br><em>explicado.</em>" data-en="Your bank’s language,<br><em>explained.</em>">El lenguaje de su banco,<br><em>explicado.</em></h2>
-    </div>
-    <p data-es="Los términos técnicos que escuchará en este proceso, en palabras simples." data-en="The technical terms you will hear in this process, in plain words.">Los términos técnicos que escuchará en este proceso, en palabras simples.</p>
-  </div><div class="terms"><div class="term"><h3 data-es="Perfil ciego (teaser)" data-en="Teaser">Perfil ciego (teaser)</h3><p data-es="Resumen anónimo de la empresa para medir el interés de posibles compradores." data-en="Anonymous summary of the company to gauge interest from potential buyers.">Resumen anónimo de la empresa para medir el interés de posibles compradores.</p></div><div class="term"><h3 data-es="Carta de intención (LOI)" data-en="Letter of intent (LOI)">Carta de intención (LOI)</h3><p data-es="Acuerdo preliminar de precio y condiciones antes de la revisión a fondo." data-en="Preliminary agreement on price and terms before the in-depth review.">Acuerdo preliminar de precio y condiciones antes de la revisión a fondo.</p></div><div class="term"><h3 data-es="Ajustes al precio" data-en="Price adjustments">Ajustes al precio</h3><p data-es="Mecanismo que corrige el precio al cierre según la deuda neta y el capital de trabajo." data-en="Mechanism that adjusts the price at closing for net debt and working capital.">Mecanismo que corrige el precio al cierre según la deuda neta y el capital de trabajo.</p></div></div></section><section class="block">  <div class="block-head">
+  </div><div class="aer-cover-h"><span data-es="Lo que cubrimos" data-en="What we cover">Lo que cubrimos</span></div><div class="aer-cover"><div class="aer-tile" style="--d:0.00s"><div class="at-top"><span class="at-ic"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></svg></span><span class="at-n">01</span></div><p data-es="Preparación para la transacción: información, normalización de resultados y contingencias" data-en="Transaction readiness: information, normalized results and contingencies">Preparación para la transacción: información, normalización de resultados y contingencias</p></div><div class="aer-tile" style="--d:0.07s"><div class="at-top"><span class="at-ic"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12l3 6-9 12L3 9zM3 9h18M12 21L8 9l4-6 4 6"/></svg></span><span class="at-n">02</span></div><p data-es="Valuación, estrategia y rango de negociación" data-en="Valuation, strategy and negotiation range">Valuación, estrategia y rango de negociación</p></div><div class="aer-tile" style="--d:0.14s"><div class="at-top"><span class="at-ic"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16M6 20v-9h3v9M11 20V7h3v13M16 20V4h3v16"/></svg></span><span class="at-n">03</span></div><p data-es="Materiales de la operación: perfil ciego, memorándum y cuarto de datos" data-en="Deal materials: teaser, memorandum and data room">Materiales de la operación: perfil ciego, memorándum y cuarto de datos</p></div><div class="aer-tile" style="--d:0.21s"><div class="at-top"><span class="at-ic"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg></span><span class="at-n">04</span></div><p data-es="Para compradores: evaluación de objetivos, valuación y revisión financiera" data-en="For buyers: target screening, valuation and financial review">Para compradores: evaluación de objetivos, valuación y revisión financiera</p></div><div class="aer-tile" style="--d:0.28s"><div class="at-top"><span class="at-ic"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg></span><span class="at-n">05</span></div><p data-es="Coordinación del proceso con abogados, fiscalistas y auditores" data-en="Process coordination with lawyers, tax advisors and auditors">Coordinación del proceso con abogados, fiscalistas y auditores</p></div><div class="aer-tile" style="--d:0.35s"><div class="at-top"><span class="at-ic"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 3a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.6"/></svg></span><span class="at-n">06</span></div><p data-es="Análisis de ofertas, apoyo en la negociación y acompañamiento hasta la firma" data-en="Offer analysis, negotiation support and assistance through signing">Análisis de ofertas, apoyo en la negociación y acompañamiento hasta la firma</p></div></div><p class="cap-note" data-es="Aer Advisors actúa como asesor financiero de la empresa. No coloca ni intermedia valores: cuando una operación lo requiere, se coordina con intermediarios autorizados." data-en="Aer Advisors acts as the company’s financial advisor. We do not place or broker securities: when a transaction requires it, we coordinate with authorized intermediaries.">Aer Advisors actúa como asesor financiero de la empresa. No coloca ni intermedia valores: cuando una operación lo requiere, se coordina con intermediarios autorizados.</p></section>
+<section class="block aer-adapt">
+  <div class="block-head">
+    <div><h2 data-es="Nos adaptamos&lt;br&gt;&lt;em&gt;a su caso, no al revés.&lt;/em&gt;" data-en="We adapt&lt;br&gt;&lt;em&gt;to your case, not the other way around.&lt;/em&gt;">Nos adaptamos<br><em>a su caso, no al revés.</em></h2></div>
+    <p data-es="Cada cliente llega con una necesidad distinta. Definimos juntos el alcance, el ritmo y el nivel de acompañamiento que su decisión requiere." data-en="Every client arrives with a different need. Together we define the scope, pace and level of support your decision requires.">Cada cliente llega con una necesidad distinta. Definimos juntos el alcance, el ritmo y el nivel de acompañamiento que su decisión requiere.</p>
+  </div>
+  <div class="ad-who"><small><span data-es="Trabajamos con" data-en="We work with">Trabajamos con</span></small><span data-es="Personas y familias" data-en="Individuals and families">Personas y familias</span><span data-es="Empresas" data-en="Companies">Empresas</span><span data-es="Accionistas" data-en="Shareholders">Accionistas</span><span data-es="Fintechs e instituciones" data-en="Fintechs and institutions">Fintechs e instituciones</span></div>
+  <div class="ad-wrap"><div class="ad-track"><span class="ad-line"><i></i></span><button type="button" class="ad-n on" data-i="0"><span class="ad-dot"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></svg></span><b>01</b><span data-es="Diagnóstico puntual" data-en="One-off diagnostic">Diagnóstico puntual</span></button><button type="button" class="ad-n" data-i="1"><span class="ad-dot"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg></span><b>02</b><span data-es="Proyecto a la medida" data-en="Tailored project">Proyecto a la medida</span></button><button type="button" class="ad-n" data-i="2"><span class="ad-dot"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5"/></svg></span><b>03</b><span data-es="Acompañamiento continuo" data-en="Ongoing partnership">Acompañamiento continuo</span></button><button type="button" class="ad-n" data-i="3"><span class="ad-dot"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 3a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.6"/></svg></span><b>04</b><span data-es="Junto a su equipo" data-en="Alongside your team">Junto a su equipo</span></button></div><div class="ad-panels"><div class="ad-p on" data-i="0"><h3 data-es="Diagnóstico puntual" data-en="One-off diagnostic">Diagnóstico puntual</h3><p data-es="Una revisión enfocada para entender dónde está y qué conviene hacer primero." data-en="A focused review to understand where you stand and what to do first.">Una revisión enfocada para entender dónde está y qué conviene hacer primero.</p><div class="ad-ch"><span data-es="Corto plazo" data-en="Short timeframe">Corto plazo</span><span data-es="Prioridades claras" data-en="Clear priorities">Prioridades claras</span></div></div><div class="ad-p" data-i="1"><h3 data-es="Proyecto a la medida" data-en="Tailored project">Proyecto a la medida</h3><p data-es="Un alcance definido a partir de su objetivo, con calendario y responsables acordados desde el inicio." data-en="A scope built around your goal, with a timeline and owners agreed from day one.">Un alcance definido a partir de su objetivo, con calendario y responsables acordados desde el inicio.</p><div class="ad-ch"><span data-es="Alcance por escrito" data-en="Written scope">Alcance por escrito</span><span data-es="Hitos acordados" data-en="Agreed milestones">Hitos acordados</span></div></div><div class="ad-p" data-i="2"><h3 data-es="Acompañamiento continuo" data-en="Ongoing partnership">Acompañamiento continuo</h3><p data-es="Un socio a su lado mes a mes, que da seguimiento y ajusta la estrategia cuando cambia el contexto." data-en="A partner by your side month after month, following up and adjusting the strategy as conditions change.">Un socio a su lado mes a mes, que da seguimiento y ajusta la estrategia cuando cambia el contexto.</p><div class="ad-ch"><span data-es="Seguimiento mensual" data-en="Monthly follow-up">Seguimiento mensual</span><span data-es="Ajustes con datos" data-en="Data-driven adjustments">Ajustes con datos</span></div></div><div class="ad-p" data-i="3"><h3 data-es="Junto a su equipo" data-en="Alongside your team">Junto a su equipo</h3><p data-es="Trabajamos con su dirección, su contador, sus abogados y sus bancos, sin sustituirlos." data-en="We work with your management, accountant, lawyers and banks, without replacing them.">Trabajamos con su dirección, su contador, sus abogados y sus bancos, sin sustituirlos.</p><div class="ad-ch"><span data-es="Coordinación" data-en="Coordination">Coordinación</span><span data-es="Confidencialidad" data-en="Confidentiality">Confidencialidad</span></div></div></div></div>
+</section><section class="block">  <div class="block-head">
     <div>
       <div class="section-tag" data-es="" data-en=""></div>
       <h2 data-es="Una sola firma,<br><em>el panorama completo.</em>" data-en="One firm,<br><em>the full picture.</em>">Una sola firma,<br><em>el panorama completo.</em></h2>
@@ -2793,6 +3053,10 @@
     var top = Math.max(0, base - 175), fade = c.createLinearGradient(0, top, 0, base - 25);
     fade.addColorStop(0, 'rgba(0,0,0,1)'); fade.addColorStop(1, 'rgba(0,0,0,0)');
     c.fillStyle = fade; c.fillRect(0, 0, W, base - 25);
+    var bf = c.createLinearGradient(0, H - 70, 0, H); bf.addColorStop(0, 'rgba(0,0,0,0)'); bf.addColorStop(1, 'rgba(0,0,0,1)');
+    c.fillStyle = bf; c.fillRect(0, H - 70, W, 70);
+    var lf = c.createLinearGradient(0, 0, 90, 0); lf.addColorStop(0, 'rgba(0,0,0,0.85)'); lf.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = lf; c.fillRect(0, 0, 90, H);
+    var rf = c.createLinearGradient(W - 90, 0, W, 0); rf.addColorStop(0, 'rgba(0,0,0,0)'); rf.addColorStop(1, 'rgba(0,0,0,0.85)'); c.fillStyle = rf; c.fillRect(W - 90, 0, 90, H);
     c.globalCompositeOperation = 'source-over';
   }
   function dark(h, t) {
@@ -2803,6 +3067,23 @@
       c.stroke();
     }
   }
+  function box(h, t) {
+    var c = h.ctx, W = h.W, H = h.H, m = h.m; c.clearRect(0, 0, W, H);
+    var N = 40, base = H * 0.55, SP = 6, AMP = Math.min(90, H * 0.2);
+    for (var i = 0; i < N; i++) {
+      var f = i / (N - 1), r = Math.round(79 + (47 - 79) * f), g = Math.round(104 + (138 - 104) * f), b = Math.round(130 + (104 - 130) * f);
+      c.strokeStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + (0.14 + 0.42 * Math.sin(Math.PI * f)) + ')'; c.lineWidth = 1.3; c.beginPath();
+      for (var x = 0; x <= W; x += 6) {
+        var bump = m.on ? -50 * Math.exp(-((x - m.x) * (x - m.x)) / (2 * 110 * 110)) * Math.exp(-((base - m.y) * (base - m.y)) / (2 * 260 * 260)) : 0;
+        var y = base + (i - N / 2) * SP + AMP * Math.sin(x * 0.0065 + t * 0.55 + i * 0.1) * Math.sin(x * 0.0025 - t * 0.25 + i * 0.05) + bump * (0.4 + 0.6 * f);
+        x ? c.lineTo(x, y) : c.moveTo(x, y);
+      }
+      c.stroke();
+    }
+    var fx = ((t * 70) % (W + 120)) - 60, k = 20, fy = base + (k - N / 2) * SP + AMP * Math.sin(fx * 0.0065 + t * 0.55 + k * 0.1) * Math.sin(fx * 0.0025 - t * 0.25 + k * 0.05);
+    var g2 = c.createRadialGradient(fx, fy, 0, fx, fy, 40); g2.addColorStop(0, 'rgba(143,211,166,0.6)'); g2.addColorStop(1, 'rgba(143,211,166,0)'); c.fillStyle = g2; c.fillRect(fx - 40, fy - 40, 80, 80);
+    c.fillStyle = '#2f8a68'; c.beginPath(); c.arc(fx, fy, 4.5, 0, 7); c.fill();
+  }
   var hosts = [];
   function add(el, fn) {
     var cv = el.querySelector(':scope > canvas.aer-waves'); if (!cv || !cv.getContext) return;
@@ -2812,6 +3093,8 @@
   }
   [].forEach.call(document.querySelectorAll('.page-hero'), function (el) { add(el, light); });
   [].forEach.call(document.querySelectorAll('.cta-band'), function (el) { add(el, dark); });
+  [].forEach.call(document.querySelectorAll('.aer-ab-waves'), function (el) { add(el, box); });
+  [].forEach.call(document.querySelectorAll('.calc-out'), function (el) { add(el, dark); });
   if (!hosts.length) return;
   function size(h) { var D = Math.min(window.devicePixelRatio || 1, 2); h.W = h.el.clientWidth; h.H = h.el.clientHeight; h.cv.width = h.W * D; h.cv.height = h.H * D; h.ctx.setTransform(D, 0, 0, D, 0, 0); }
   hosts.forEach(size);
@@ -2827,6 +3110,102 @@
   if (!('IntersectionObserver' in window)) { [].forEach.call(els, function (e) { e.classList.add('in'); }); return; }
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.3 });
   [].forEach.call(els, function (e) { io.observe(e); });
+})();
+/* Tema Aer v2: aparición al hacer scroll, módulo "nos adaptamos" y explorador de redes */
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EN = function () { return document.documentElement.lang === 'en'; };
+
+  // reveal on scroll, staggered inside each parent
+  var SEL = '.block-head, .icard, .br-c, .when-box, .s-say, .aer-tile, .sector, .tile, .post-card, .about-content, .contact-left, .form-box, .feature, .routes, .core-chart-card, .core-u, .ba-c, .iv-card, .iv-stat, .cust-n, .aq-chart, .ad-wrap, .ad-who, .ch-grid, .ch-flow, .ch-tech, .pr-tile, .practice, .expertise-item, .exp-item, .bm-steps > div, .sim-list > *, .tpicker, .cap-intro, .dig-links > a, .core-txt, .simple, .about-ext-block, .g-phases > div, .tool-cta.inline';
+  if (!reduce && 'IntersectionObserver' in window) {
+    var els = [].slice.call(document.querySelectorAll(SEL)).filter(function (el) { return !el.closest('nav') && !el.closest('.page-hero') && !el.closest('.nx-hero') && !el.closest('.t-pane'); });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) {
+      var sib = el.parentNode ? [].slice.call(el.parentNode.children).filter(function (x) { return x.matches && x.matches(SEL); }) : [];
+      var k = Math.max(0, sib.indexOf(el)); el.style.setProperty('--rd', Math.min(k, 8) * 0.08 + 's');
+      el.classList.add('aer-rv'); io.observe(el);
+    });
+    // anything already in view at load
+    setTimeout(function () { els.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); }); }, 60);
+  } else {
+    [].forEach.call(document.querySelectorAll('.aer-tile'), function (el) { el.classList.add('in'); });
+  }
+
+  // "nos adaptamos": cycles every 5 s, pauses when the visitor picks one
+  [].forEach.call(document.querySelectorAll('.ad-wrap'), function (w) {
+    var ns = w.querySelectorAll('.ad-n'), ps = w.querySelectorAll('.ad-p'), i = 0, timer = null, vis = false;
+    function show(k) { i = k; [].forEach.call(ns, function (n, j) { n.classList.toggle('on', j === k); if (j === k) { n.classList.remove('on'); void n.offsetWidth; n.classList.add('on'); } }); [].forEach.call(ps, function (p, j) { p.classList.toggle('on', j === k); }); }
+    function loop() { clearInterval(timer); if (reduce || w.classList.contains('paused')) return; timer = setInterval(function () { if (vis && !document.hidden) show((i + 1) % ns.length); }, 5000); }
+    [].forEach.call(ns, function (n, j) { n.addEventListener('click', function () { w.classList.add('paused'); clearInterval(timer); show(j); }); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(w); else vis = true;
+    loop();
+  });
+
+  // networks explorer
+  [].forEach.call(document.querySelectorAll('.aer-chain'), function (sec) {
+    var D = JSON.parse(sec.querySelector('.ch-data').textContent), keys = Object.keys(D);
+    var chips = sec.querySelectorAll('.ch-n'), cur = sec.querySelector('.ch-n.on').getAttribute('data-k');
+    var cv = sec.querySelector('.ch-cv'), ctx = cv.getContext('2d'), W = 0, H = 0, vis = false, sel = keys.indexOf(cur), selT = 0;
+    function fill() {
+      var d = D[cur], en = EN() ? 1 : 0;
+      sec.querySelector('#ch-name').textContent = d.n;
+      sec.querySelector('.ch-cctp').classList.toggle('off', !d.cctp);
+      var f = function (k) { return sec.querySelector('[data-f="' + k + '"]'); };
+      f('ty').textContent = d.ty[en]; f('std').textContent = d.std;
+      f('st').innerHTML = d.st.map(function (x) { return '<span class="st ' + (x.indexOf('USDC') === 0 ? 'usdc' : 'usdt') + '">' + x + '</span>'; }).join('');
+      f('cf').textContent = d.cf[en];
+      var bars = ''; for (var k = 1; k <= 5; k++) bars += '<i class="' + (k <= d.c ? 'on' : '') + '"></i>';
+      f('c').innerHTML = '<span class="cost">' + bars + '</span>' + d.cl[en];
+      f('id').textContent = d.id[en];
+    }
+    [].forEach.call(chips, function (c) { c.addEventListener('click', function () { [].forEach.call(chips, function (x) { x.classList.toggle('on', x === c); }); cur = c.getAttribute('data-k'); sel = keys.indexOf(cur); selT = performance.now(); fill(); }); });
+    var prev = window.onLangChange; window.onLangChange = function (l) { if (prev) prev(l); fill(); };
+    fill();
+    function size() { var Dp = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * Dp; cv.height = H * Dp; ctx.setTransform(Dp, 0, 0, Dp, 0, 0); }
+    size(); if ('ResizeObserver' in window) new ResizeObserver(size).observe(cv);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(cv); else vis = true;
+    var t0 = performance.now();
+    function frame(now) {
+      if (vis && W && !document.hidden) {
+        var t = (now - t0) / 1000, cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.36, n = keys.length, sp = Math.min(1, (now - selT) / 600);
+        ctx.clearRect(0, 0, W, H);
+        // orbit rings
+        ctx.strokeStyle = 'rgba(159,182,207,0.14)'; ctx.lineWidth = 1;
+        [R, R * 0.62].forEach(function (r) { ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke(); });
+        var pts = keys.map(function (k, i) { var a = -Math.PI / 2 + i * 2 * Math.PI / n + t * 0.06; return [cx + Math.cos(a) * R, cy + Math.sin(a) * R]; });
+        // links
+        pts.forEach(function (p, i) {
+          var on = i === sel; ctx.strokeStyle = on ? 'rgba(143,211,166,' + (0.35 + 0.45 * sp) + ')' : 'rgba(159,182,207,0.12)'; ctx.lineWidth = on ? 2 : 1;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(p[0], p[1]); ctx.stroke();
+          var j = (i + 1) % n; ctx.strokeStyle = 'rgba(159,182,207,0.08)'; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(pts[j][0], pts[j][1]); ctx.stroke();
+        });
+        // packets on the selected link (both ways)
+        var p = pts[sel];
+        for (var q = 0; q < 3; q++) {
+          var u = ((t * 0.55 + q / 3) % 1), back = q === 1, x = back ? p[0] + (cx - p[0]) * u : cx + (p[0] - cx) * u, y = back ? p[1] + (cy - p[1]) * u : cy + (p[1] - cy) * u;
+          var g = ctx.createRadialGradient(x, y, 0, x, y, 16); g.addColorStop(0, 'rgba(143,211,166,0.9)'); g.addColorStop(1, 'rgba(143,211,166,0)'); ctx.fillStyle = g; ctx.fillRect(x - 16, y - 16, 32, 32);
+          ctx.fillStyle = back ? '#9cc6f2' : '#8fd3a6'; ctx.beginPath(); ctx.arc(x, y, 3.5, 0, 7); ctx.fill();
+        }
+        // nodes
+        pts.forEach(function (pp, i) {
+          var on = i === sel, r = on ? 26 + 2 * Math.sin(t * 3) : 15;
+          if (on) { var g2 = ctx.createRadialGradient(pp[0], pp[1], 0, pp[0], pp[1], 54); g2.addColorStop(0, 'rgba(143,211,166,0.35)'); g2.addColorStop(1, 'rgba(143,211,166,0)'); ctx.fillStyle = g2; ctx.fillRect(pp[0] - 54, pp[1] - 54, 108, 108); }
+          ctx.fillStyle = on ? '#8fd3a6' : '#16304a'; ctx.strokeStyle = on ? '#8fd3a6' : 'rgba(159,182,207,0.35)'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(pp[0], pp[1], r, 0, 7); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = on ? '#0b1a2b' : '#c9d6e4'; ctx.font = '700 ' + (on ? 9.5 : 9) + 'px "DM Sans", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(D[keys[i]].n.split(' ')[0].slice(0, on ? 9 : 4).toUpperCase(), pp[0], pp[1] + 0.5);
+        });
+        // centre
+        var gc = ctx.createRadialGradient(cx, cy, 0, cx, cy, 70); gc.addColorStop(0, 'rgba(143,211,166,0.25)'); gc.addColorStop(1, 'rgba(143,211,166,0)'); ctx.fillStyle = gc; ctx.fillRect(cx - 70, cy - 70, 140, 140);
+        ctx.fillStyle = '#f5f4f1'; ctx.beginPath(); ctx.arc(cx, cy, 36, 0, 7); ctx.fill();
+        ctx.fillStyle = '#0b1a2b'; ctx.font = '700 11px "DM Sans", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(EN() ? 'YOUR' : 'SU', cx, cy - 7); ctx.fillText(EN() ? 'TREASURY' : 'TESORERÍA', cx, cy + 8);
+      }
+      requestAnimationFrame(frame);
+    }
+    if (!reduce) requestAnimationFrame(frame); else { vis = true; frame(performance.now() + 1000); }
+  });
 })();
 
 </script>
