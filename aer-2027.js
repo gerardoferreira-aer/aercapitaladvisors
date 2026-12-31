@@ -344,7 +344,7 @@ $$('[data-srf]').forEach(function(w){var cv=$('canvas',w),c=cv.getContext('2d'),
  if('IntersectionObserver' in window)new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!vis){vis=true;if(!t0){t0=tw=performance.now();Z0=null}kick()}else vis=v},{rootMargin:'60px'}).observe(cv);else{vis=true;kick()}});
 /* cápsula de mercados: un dato a la vez; al tocarla se abre con los tres apartados */
 if(!D.documentElement.hasAttribute('data-corp')&&!/^(contacto|privacidad|404|articulo-plantilla)/.test(here))(function(){
- var days=(Date.now()-Date.parse(TK.f+'T21:00:00Z'))/864e5,old=days>14,live=false,tv=0,cur=-1,open=false,hold=0,tab=1,web=location.protocol!=='file:'||window.AERTICK;
+ var days=(Date.now()-Date.parse(TK.f+'T21:00:00Z'))/864e5,old=days>14,live=false,tv=0,st=0,tm=0,cur=-1,open=false,hold=0,tab=1,web=location.protocol!=='file:'||window.AERTICK;
  var L=function(es,en,tg,x){tg=tg||'span';return'<'+tg+(x?' '+x:'')+' data-es="'+es+'" data-en="'+en+'">'+(EN()?en:es)+'</'+tg+'>'},
   usd=function(v){return'US$'+(v>=1e4?Math.round(v).toLocaleString('en-US'):v>=1?v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):v.toFixed(4))},
   chg=function(c,d){return'<i class="'+(c>0?'u':c<0?'n':'')+'">'+(c>0?'+':c<0?'−':'')+Math.abs(c).toFixed(d||2)+'%</i>'},
@@ -356,7 +356,9 @@ if(!D.documentElement.hasAttribute('data-corp')&&!/^(contacto|privacidad|404|art
  var pn=$('.pn',w),pb=$('.pb',w),tx=$('.tx',pb),tb=$$('[role=tab]',w),tc=$$('.tc',w),mk=$$('.mk s',w);
  function ft(a,b){return'<div class="fo">'+a+(b||'')+'</div>'}
  function off(){return'<p class="no">'+L('Datos en vivo no disponibles por ahora.','Live data unavailable right now.')+'</p>'}
- function mkts(){tc[0].innerHTML='<div class="ls">'+(old?off():TK.t.map(function(q){return'<div class="r">'+L(q[0],q[1],'b')+'<span class="vl">'+q[2]+chg(q[3])+'</span></div>'}).join(''))+'</div><div class="lv"></div>'+ft('<span data-s>'+(old?'':L('Cierre '+TK.ft[0],TK.ft[1]+' close'))+'</span>')}
+ function mkts(){tc[0].innerHTML='<div class="ls">'+(old?off():TK.t.map(function(q){return'<div class="r">'+L(q[0],q[1],'b')+'<span class="vl">'+q[2]+chg(q[3])+'</span></div>'}).join(''))+'</div><div class="sk" aria-hidden="true"><p><u></u><u></u></p>'+Array(6).join('<div><u></u><u></u></div>')+'</div><div class="lv"></div>'+ft('<span data-s></span>');view()}
+ /* una sola presentación: en vivo si ya cargó, líneas de espera mientras carga y la tabla de cierre solo si no hay conexión */
+ function view(){var c=!web||st===3;$('.ls',tc[0]).hidden=!c;$('.sk',tc[0]).hidden=c||st===2;$('.lv',tc[0]).classList.toggle('on',st===2);$('[data-s]',tc[0]).innerHTML=st===2?'<span class="on">'+L('En vivo · TradingView','Live · TradingView')+'</span>':c?(old?'':L('Cierre '+TK.ft[0],TK.ft[1]+' close')):L('Cargando cotizaciones…','Loading quotes…')}
  function digs(){var g=A.filter(function(o){return o.ok});tc[1].innerHTML='<div class="ls">'+(g.length?g.map(function(o){return'<div class="r" data-i="'+o.t+'"><b>'+o.t+'</b>'+bar(lev(o.c),o.c<0?'n':'u')+'<span class="vl">'+usd(o.v)+chg(o.c)+'</span></div>'}).join(''):off())+'</div>'+ft(g.length?live?'<span class="on">'+L('En vivo · DefiLlama','Live · DefiLlama')+'</span>':L('En USD · '+TK.ft[0],'In USD · '+TK.ft[1]):'',g.length?L('Cambio en 24 h','24 h change'):'')}
  function pres(){tc[2].innerHTML='<div class="ls">'+P.map(function(q){return'<div class="r p"><div>'+L(q[1],q[2],'b')+'<small>'+q[3]+' · '+L(q[4],q[5])+'</small></div><div class="pv"><strong>'+q[0]+'%</strong>'+bar(Math.round(q[0]/10),'g')+'</div></div>'}).join('')+'</div>'+ft(L('Precio leído como probabilidad','Price read as probability'),here==='mercados-de-prediccion.html'?'':L('Ver la lectura →','See the reading →','a','href="mercados-de-prediccion.html"'))}
  function seq(){var o=[],g=A.filter(function(q){return q.ok}),n=Math.max(g.length,P.length);for(var i=0;i<n;i++){if(g[i])o.push([1,g[i]]);if(P[i]&&i%2===0)o.push([2,P[i]]);if(days<1&&i<3)o.push([0,[[0,'S&P 500'],[1,'Nasdaq'],[4,'USD/MXN']][i]])}return o}
@@ -364,15 +366,15 @@ if(!D.documentElement.hasAttribute('data-corp')&&!/^(contacto|privacidad|404|art
   tx.innerHTML=q[0]===1?'<b>'+o.t+'</b><span>'+usd(o.v).slice(3)+'</span>'+chg(o.c,1):q[0]===2?'<b class="g">'+o[0]+'%</b>'+L(o[7],o[8]):L(o[0],o[1],'b')+'<span>'+o[2]+'</span>'+chg(o[3],1);
   var n=q[0]===2?Math.round(o[0]/100*9):Math.max(1,Math.min(9,Math.ceil(Math.abs(q[0]===1?o.c:o[3])/5*9))),k=q[0]===2?'g':(q[0]===1?o.c:o[3])<0?'n':'u';mk.forEach(function(e,i){var j=(2-Math.floor(i/3))*3+i%3;e.className=j<n?k:''})}
  function next(){if(open||hold||D.hidden)return;tx.classList.add('go');setTimeout(function(){cur++;face();tx.classList.remove('go')},RED?0:260)}
- function sel(i,f){tab=i;tb.forEach(function(b,j){b.setAttribute('aria-selected',String(i===j));b.tabIndex=i===j?0:-1;tc[j].classList.toggle('on',i===j)});if(f)tb[i].focus();if(i===0&&open&&web&&!tv)quotes()}
- function set(v,back){open=v;w.classList.toggle('op',v);pb.setAttribute('aria-expanded',String(v));if(v){pn.removeAttribute('inert');pb.setAttribute('inert','');sel(tab,1)}else{pn.setAttribute('inert','');pb.removeAttribute('inert');if(back)pb.focus()}}
- /* cotizaciones en vivo de TradingView: solo se cargan al abrir el apartado */
- function quotes(){tv=1;var e=EN(),lv=$('.lv',tc[0]),ls=$('.ls',tc[0]),got=0,dn=0;lv.innerHTML='<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';var s=D.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js';s.async=true;
+ function sel(i,f){tab=i;tb.forEach(function(b,j){b.setAttribute('aria-selected',String(i===j));b.tabIndex=i===j?0:-1;tc[j].classList.toggle('on',i===j)});if(f)tb[i].focus();if(i===0&&open&&web){if(!tv)quotes();if(st===1&&!tm)tm=setTimeout(function(){if(st===1){st=3;view()}},7000)}}
+ function set(v,back){open=v;w.classList.toggle('op',v);pb.setAttribute('aria-expanded',String(v));if(v){pn.removeAttribute('inert');pb.setAttribute('inert','');sel(tab,1)}else{pn.setAttribute('inert','');pb.removeAttribute('inert');if(back)pb.focus();if(tv===2&&st!==2)setTimeout(function(){if(!open){st=2;view()}},500)}}
+ /* cotizaciones en vivo de TradingView: se preparan antes de abrir para que no cambie la vista */
+ function quotes(){tv=1;st=1;clearTimeout(tm);tm=0;view();var e=EN(),lv=$('.lv',tc[0]),got=0,dn=0;lv.innerHTML='<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';var s=D.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js';s.async=true;
   function sy(q){return{s:q[0],d:q[1]}}
   s.text=JSON.stringify({colorTheme:'dark',dateRange:'1D',showChart:false,locale:'en',largeChartUrl:'',isTransparent:true,showSymbolLogo:false,showFloatingTooltip:false,width:'100%',height:420,tabs:[{title:e?'Indices and gold':'Índices y oro',symbols:[['FOREXCOM:SPXUSD','S&P 500'],['FOREXCOM:NSXUSD','Nasdaq 100'],['FOREXCOM:DJI','Dow Jones'],['AMEX:EWW',e?'Mexico (EWW ETF)':'México (ETF EWW)'],['OANDA:XAUUSD',e?'Gold':'Oro']].map(sy)},{title:e?'Currencies':'Divisas',symbols:[['FX_IDC:USDMXN',e?'USD / MXN':'Dólar / peso'],['FX_IDC:EURUSD',e?'EUR / USD':'Euro / dólar'],['FX_IDC:GBPUSD',e?'GBP / USD':'Libra / dólar'],['FX_IDC:USDJPY',e?'USD / JPY':'Dólar / yen']].map(sy)}]});
-  function ok(){if(dn)return;dn=1;setTimeout(function(){ls.hidden=true;lv.classList.add('on');$('[data-s]',tc[0]).innerHTML='<span class="on">'+L('En vivo · TradingView','Live · TradingView')+'</span>'},900)}
+  function ok(){if(dn)return;dn=1;setTimeout(function(){if(!lv.isConnected)return;tv=2;if(st===3&&open&&tab===0)return;st=2;view()},900)}
   function see(){var f=$('iframe',lv);if(!f||got)return;got=1;f.addEventListener('load',ok);setTimeout(ok,4000)}
-  s.onerror=function(){lv.innerHTML=''};lv.firstChild.appendChild(s);if(window.MutationObserver)new MutationObserver(see).observe(lv,{childList:true,subtree:true});setTimeout(see,3000)}
+  s.onerror=function(){if(!lv.isConnected)return;lv.innerHTML='';st=3;view()};lv.firstChild.appendChild(s);if(window.MutationObserver)new MutationObserver(see).observe(lv,{childList:true,subtree:true});setTimeout(see,3000)}
  var ids=A.map(function(o){return'coingecko:'+o.id}).join(',');
  function coins(){if(D.hidden&&live)return;var J=function(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})};
   Promise.all([J('https://coins.llama.fi/prices/current/'+ids),J('https://coins.llama.fi/percentage/'+ids)]).then(function(r){var p=r[0]&&r[0].coins,c=r[1]&&r[1].coins||{},n=[];if(!p)return;
@@ -384,7 +386,8 @@ if(!D.documentElement.hasAttribute('data-corp')&&!/^(contacto|privacidad|404|art
  D.addEventListener('keydown',function(e){if(e.key==='Escape'&&open)set(false,1)});D.addEventListener('pointerdown',function(e){if(open&&!w.contains(e.target))set(false)});
  pb.addEventListener('mouseenter',function(){hold=1});pb.addEventListener('mouseleave',function(){hold=0});pb.addEventListener('focus',function(){try{hold=pb.matches(':focus-visible')?1:0}catch(e){}});pb.addEventListener('blur',function(){hold=0});
  if(!RED)setInterval(next,4800);
- onLang(function(){if(tv){tv=0;mkts();if(open&&tab===0)quotes()}});
+ onLang(function(){if(tv){tv=0;st=0;mkts();quotes();if(open)sel(tab)}});
+ if(web){var pre=function(){if(!tv)quotes()},cn=navigator.connection||{};pb.addEventListener('pointerenter',pre);pb.addEventListener('focus',pre);pb.addEventListener('touchstart',pre,{passive:true});if(!cn.saveData){var lt=function(){setTimeout(pre,1800)};D.readyState==='complete'?lt():addEventListener('load',lt)}}
  if(web&&window.fetch&&window.Promise){var go=function(){coins();setInterval(coins,6e4)};'requestIdleCallback' in window?requestIdleCallback(go,{timeout:2500}):setTimeout(go,600)}})();
 
 })();
