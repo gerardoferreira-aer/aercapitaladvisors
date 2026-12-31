@@ -1,14 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.aercapitaladvisors.com/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://www.aercapitaladvisors.com/diagnostico-ejemplo.html</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://www.aercapitaladvisors.com/deuda.html</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://www.aercapitaladvisors.com/capital.html</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://www.aercapitaladvisors.com/valuacion.html</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://www.aercapitaladvisors.com/tesoreria.html</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://www.aercapitaladvisors.com/direccion.html</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://www.aercapitaladvisors.com/herramientas.html</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://www.aercapitaladvisors.com/nosotros.html</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://www.aercapitaladvisors.com/contacto.html</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://www.aercapitaladvisors.com/privacidad.html</loc><lastmod>2026-12-30</lastmod></url>
-</urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.aercapitaladvisors.com/</loc></url><url><loc>https://www.aercapitaladvisors.com/medios.html</loc></url><url><loc>https://www.aercapitaladvisors.com/contacto.html</loc></url><url><loc>https://www.aercapitaladvisors.com/privacidad.html</loc></url></urlset>
