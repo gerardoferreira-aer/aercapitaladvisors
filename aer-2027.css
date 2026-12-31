@@ -625,4 +625,6 @@ html{overflow-x:clip}
 [data-corp] .c-cl{background:linear-gradient(150deg,#1b4467,#2d5f8c)!important}
 @media (max-width:940px){[data-corp] .v-rl.c4,[data-corp] .v-rl.c2{grid-template-columns:1fr}[data-corp] .v-2 .v-rl{grid-template-columns:1fr 1fr;gap:12px}[data-corp] .v-2 .v-rl a{min-height:112px;padding:18px}}
 [data-corp] .v-lane.d{background:linear-gradient(120deg,rgba(69,125,172,.45),rgba(45,95,140,.18));border-color:rgba(185,207,228,.35)}
-[data-corp] .aer-waves{filter:grayscale(.9)}
+[data-corp] .page-hero .aer-waves,[data-corp] .page-hero .ph-bg{filter:grayscale(1) sepia(.25) hue-rotate(170deg)!important}
+.tpicker.two{grid-template-columns:2fr 1fr!important}.tpicker.two .tp-g:first-child .tp-list{grid-template-columns:1fr 1fr}.tpicker.two .tp-g:last-child .tp-list{grid-template-columns:1fr}
+@media (max-width:1100px){.tpicker.two{grid-template-columns:1fr!important}}@media (max-width:700px){.tpicker.two .tp-g:first-child .tp-list{grid-template-columns:1fr}}
