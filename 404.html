@@ -3111,7 +3111,7 @@
   // forms: send in the background; if the form service does not answer, offer email and calendar instead of an error page
   document.addEventListener('submit', function (e) {
     var f = e.target, act = f.getAttribute('action') || '', fid = f.id || 'suscripcion_blog';
-    if (act.indexOf('formsubmit.co/') < 0 || !window.fetch || e.defaultPrevented) { if (window.gtag) gtag('event', 'generate_lead', { form_id: fid }); return; }
+    if (act.indexOf('formspree.io/') < 0 || !window.fetch || e.defaultPrevented) { if (window.gtag) gtag('event', 'generate_lead', { form_id: fid }); return; }
     e.preventDefault();
     var en = document.documentElement.lang === 'en', btn = f.querySelector('button[type=submit]'), NL = String.fromCharCode(10);
     if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; }
@@ -3124,10 +3124,10 @@
     });
     if (f.querySelector('[name=_honey]') && f.querySelector('[name=_honey]').value) return;
     var ctrl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
-    function fail() {
+    function fail(er) {
       clearTimeout(timer);
       if (btn) { btn.disabled = false; btn.style.opacity = ''; }
-      if (window.gtag) gtag('event', 'formulario_error', { form_id: fid });
+      if (window.gtag) gtag('event', 'formulario_error', { form_id: fid, codigo: String(er).slice(0, 60) });
       var subj = data._subject || 'Contacto desde aeradvisors.xyz', body = lines.join(NL);
       if (body.length > 1500) body = body.slice(0, 1500) + '...';
       var mail = 'mailto:info@aeradvisors.xyz?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
@@ -3136,10 +3136,10 @@
                                  : 'Nuestro servicio de formularios no respondió y su solicitud no se envió. Sus datos siguen aquí: envíenoslos por correo con un clic o agende directamente una llamada.') + '</p>'
         + '<div class="ff-actions"><a class="btn-fill" href="' + mail + '">' + (en ? 'Send by email' : 'Enviar por correo') + '</a>'
         + '<a class="btn-outline" href="https://calendar.app.google/6BkVuWTEB5Ec8HrT8" target="_blank" rel="noopener">' + (en ? 'Book a call' : 'Agendar llamada') + '</a></div>'
-        + '<p class="ff-mail">info@aeradvisors.xyz</p>';
+        + '<p class="ff-mail">info@aeradvisors.xyz' + (typeof er === 'number' ? ' · ' + (en ? 'code ' : 'código ') + er : er && er.name === 'AbortError' ? (en ? ' · timed out' : ' · sin respuesta a tiempo') : (en ? ' · no connection to the service' : ' · sin conexión con el servicio')) + '</p>';
       f.appendChild(d); d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
-    // 1) FormSubmit a info@aeradvisors.xyz (principal)  2) Formspree (respaldo)  3) aviso con correo y agenda
+    // Formspree, con un reintento; si falla, aviso con correo y agenda
     var fsData = {}; Object.keys(data).forEach(function (k) { if (k !== '_template' && k !== '_next') fsData[k] = data[k]; });
     if (data.email) fsData._replyto = data.email;
     function post(url, body, okTest) {
@@ -3152,14 +3152,18 @@
       if (window.gtag) gtag('event', 'generate_lead', { form_id: fid, via: via });
       location.href = data._next || 'gracias.html';
     }
-    /* correo ok */ post(act.replace('formsubmit.co/', 'formsubmit.co/ajax/'), data, function (j) { return j && String(j.success) === 'true'; })
-      .then(function () { done('formsubmit'); })
-      ['catch'](function () {
-        clearTimeout(timer); ctrl = window.AbortController ? new AbortController() : null; timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
-        return post('https://formspree.io/f/mrpkbqjl', fsData, function (j) { return j && j.ok === true; })
-          .then(function () { done('formspree'); });
-      })
-      ['catch'](fail);
+    /* envio v3 */
+    function once(n) {
+      return post(act, fsData, function (j) { return j && j.ok === true; })['catch'](function (er) {
+        var retry = n < 1 && (typeof er !== 'number' || er === 429 || er >= 500);
+        if (!retry) return Promise.reject(er);
+        return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () {
+          clearTimeout(timer); ctrl = window.AbortController ? new AbortController() : null; timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+          return once(n + 1);
+        });
+      });
+    }
+    once(0).then(function () { done('formspree'); })['catch'](fail);
   });
 </script>
 <script>
