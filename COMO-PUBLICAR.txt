@@ -33,11 +33,11 @@ Páginas incluidas:
 
 2. ACTIVAR EL FORMULARIO (una sola vez)
 ---------------------------------------
-Los formularios de contacto y de suscripción envían la información a contacto@aercapitaladvisors.com
+Los formularios de contacto y de suscripción envían la información a info@aeradvisors.xyz
 mediante el servicio gratuito FormSubmit (formsubmit.co).
 
 - Después de subir el sitio, llene y envíe el formulario de contacto una vez usted mismo.
-- Llegará a contacto@aercapitaladvisors.com un correo de FormSubmit pidiendo confirmar.
+- Llegará a info@aeradvisors.xyz un correo de FormSubmit pidiendo confirmar.
   Haga clic en "Activate Form". Revise también la carpeta de spam.
 - A partir de ahí, cada solicitud llegará como una tabla con: nombre, empresa, teléfono,
   correo, servicios de interés, comentarios e idioma. Al responder el correo, la respuesta
@@ -112,14 +112,14 @@ ejemplo G-XXXXXXXXXX y mientras lo tenga no carga nada.
 8. CAMBIO DE DOMINIO A AERCAPITALADVISORS.COM
 ---------------------------------------------
 Todo el sitio ya apunta a https://www.aercapitaladvisors.com, al correo
-contacto@aercapitaladvisors.com y al calendario nuevo. Para que funcione:
+info@aeradvisors.xyz y al calendario nuevo. Para que funcione:
 
 1. Publique estos archivos en el hosting y conecte ahí el dominio aercapitaladvisors.com
    (versión con www como principal y la versión sin www redirigiendo a ella).
 2. Correo: en Google Workspace agregue aercapitaladvisors.com como dominio (principal,
-   secundario o alias) y cree contacto@aercapitaladvisors.com. Configure SPF, DKIM y
+   secundario o alias) y cree info@aeradvisors.xyz. Configure SPF, DKIM y
    DMARC del dominio nuevo con los mismos pasos de la guía técnica.
-3. FormSubmit: el formulario ahora envía a contacto@aercapitaladvisors.com. El primer envío
+3. FormSubmit: el formulario ahora envía a info@aeradvisors.xyz. El primer envío
    generará un correo de confirmación en esa cuenta: ábralo y confirme, o los mensajes
    no llegarán.
 4. Dominio anterior: configure aeradvisors.xyz para que redirija con un 301 (permanente)

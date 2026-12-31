@@ -3073,8 +3073,8 @@
     <form class="form-box" id="contact-form" action="https://formsubmit.co/info@aeradvisors.xyz" method="POST">
       <div class="contact-card-label" data-es="Solicite información" data-en="Request information">Solicite información</div>
       <p class="form-intro" data-es="Déjenos sus datos y el tema que le interesa. Le responderemos en un plazo máximo de 24 horas hábiles." data-en="Leave us your details and the topic you are interested in. We will reply within 24 business hours.">Déjenos sus datos y el tema que le interesa. Le responderemos en un plazo máximo de 24 horas hábiles.</p>
-      <input type="hidden" name="_subject" id="f-subject" value="Nuevo contacto desde aeradvisors.xyz">
-      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_subject" id="f-subject" value="Nuevo contacto desde www.aercapitaladvisors.com">
+      <input type="hidden" name="_template" value="table"><input type="hidden" name="Sitio" value="www.aercapitaladvisors.com">
       <input type="hidden" name="_next" value="https://www.aercapitaladvisors.com/gracias.html">
       <input type="hidden" name="Necesidades" id="f-needs" value="">
       <input type="hidden" name="Idioma" id="f-lang" value="Español">
@@ -3185,7 +3185,7 @@
         + '<p class="ff-mail">info@aeradvisors.xyz</p>';
       f.appendChild(d); d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
-    // 1) Formspree (principal)  2) FormSubmit (respaldo)  3) aviso con correo y agenda
+    // 1) FormSubmit a info@aeradvisors.xyz (principal)  2) Formspree (respaldo)  3) aviso con correo y agenda
     var fsData = {}; Object.keys(data).forEach(function (k) { if (k !== '_template' && k !== '_next') fsData[k] = data[k]; });
     if (data.email) fsData._replyto = data.email;
     function post(url, body, okTest) {
@@ -3198,12 +3198,12 @@
       if (window.gtag) gtag('event', 'generate_lead', { form_id: fid, via: via });
       location.href = data._next || 'gracias.html';
     }
-    post('https://formspree.io/f/mrpkbqjl', fsData, function (j) { return j && j.ok === true; })
-      .then(function () { done('formspree'); })
+    /* correo ok */ post(act.replace('formsubmit.co/', 'formsubmit.co/ajax/'), data, function (j) { return j && String(j.success) === 'true'; })
+      .then(function () { done('formsubmit'); })
       ['catch'](function () {
         clearTimeout(timer); ctrl = window.AbortController ? new AbortController() : null; timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
-        return post(act.replace('formsubmit.co/', 'formsubmit.co/ajax/'), data, function (j) { return j && String(j.success) === 'true'; })
-          .then(function () { done('formsubmit'); });
+        return post('https://formspree.io/f/mrpkbqjl', fsData, function (j) { return j && j.ok === true; })
+          .then(function () { done('formspree'); });
       })
       ['catch'](fail);
   });

@@ -3026,7 +3026,7 @@
         + '<p class="ff-mail">info@aeradvisors.xyz</p>';
       f.appendChild(d); d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
-    // 1) Formspree (principal)  2) FormSubmit (respaldo)  3) aviso con correo y agenda
+    // 1) FormSubmit a info@aeradvisors.xyz (principal)  2) Formspree (respaldo)  3) aviso con correo y agenda
     var fsData = {}; Object.keys(data).forEach(function (k) { if (k !== '_template' && k !== '_next') fsData[k] = data[k]; });
     if (data.email) fsData._replyto = data.email;
     function post(url, body, okTest) {
@@ -3039,12 +3039,12 @@
       if (window.gtag) gtag('event', 'generate_lead', { form_id: fid, via: via });
       location.href = data._next || 'gracias.html';
     }
-    post('https://formspree.io/f/mrpkbqjl', fsData, function (j) { return j && j.ok === true; })
-      .then(function () { done('formspree'); })
+    /* correo ok */ post(act.replace('formsubmit.co/', 'formsubmit.co/ajax/'), data, function (j) { return j && String(j.success) === 'true'; })
+      .then(function () { done('formsubmit'); })
       ['catch'](function () {
         clearTimeout(timer); ctrl = window.AbortController ? new AbortController() : null; timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
-        return post(act.replace('formsubmit.co/', 'formsubmit.co/ajax/'), data, function (j) { return j && String(j.success) === 'true'; })
-          .then(function () { done('formsubmit'); });
+        return post('https://formspree.io/f/mrpkbqjl', fsData, function (j) { return j && j.ok === true; })
+          .then(function () { done('formspree'); });
       })
       ['catch'](fail);
   });
