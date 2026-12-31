@@ -3026,7 +3026,7 @@
         + '<p class="ff-mail">info@aeradvisors.xyz' + (typeof er === 'number' ? ' · ' + (en ? 'code ' : 'código ') + er : er && er.name === 'AbortError' ? (en ? ' · timed out' : ' · sin respuesta a tiempo') : (en ? ' · no connection to the service' : ' · sin conexión con el servicio')) + '</p>';
       f.appendChild(d); d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
-    // Formspree, con un reintento; si falla, aviso con correo y agenda
+    // 1) Formspree (principal)  2) Formspree (respaldo)  3) aviso con correo y agenda
     var fsData = {}; Object.keys(data).forEach(function (k) { if (k !== '_template' && k !== '_next') fsData[k] = data[k]; });
     if (data.email) fsData._replyto = data.email;
     function post(url, body, okTest) {
