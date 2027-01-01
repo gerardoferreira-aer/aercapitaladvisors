@@ -2,6 +2,7 @@
 <html lang="es" data-corp>
 <head>
 <meta charset="UTF-8">
+<script>/*aer-idioma*/(function(){try{var g=/^es/i.test(navigator.language||'es')||/bot|crawl|spider|preview|facebookexternalhit/i.test(navigator.userAgent)?'es':'en',q=/[?&]lang=(es|en)(?=&|$)/.exec(location.search),s=q?q[1]:localStorage.getItem('lang')||g;localStorage.setItem('lang',s);if(q)history.replaceState(null,'',location.pathname+location.search.replace(/([?&])lang=(es|en)(&|$)/,function(m,a,b,c){return c?a:''})+location.hash);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.host===location.host||!/(^|\.)(aercorporate|aermarkets|aercapitaladvisors)\.com$/.test(a.hostname))return;var l=document.documentElement.lang;if(l==='en'||l!==g){var u=new URL(a.href);u.searchParams.set('lang',l);a.href=u.href}},true)}catch(e){}})();</script>
 <!-- Open Graph / Social Media Preview -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.aercapitaladvisors.com/gracias.html">
@@ -40,12 +41,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200..800;1,200..500&family=DM+Sans:ital,wght@0,300..700;1,300..500&display=swap" rel="stylesheet">
 <script>
-  window.AER_GA_ID = 'G-XXXXXXXXXX';
+  window.AER_GA_ID = 'G-0RXCWMJ05X';
   (function () {
     var id = window.AER_GA_ID; if (!id || id.indexOf('XXXX') > -1) return;
     var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(s);
     window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
-    gtag('js', new Date()); gtag('config', id);
+    gtag('js', new Date()); gtag('config', id, {linker: {domains: ['aercapitaladvisors.com', 'aercorporate.com', 'aermarkets.com']}});
   })();
 </script>
 <meta name="robots" content="noindex">
